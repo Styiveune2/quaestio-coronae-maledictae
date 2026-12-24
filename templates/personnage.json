@@ -1,0 +1,24 @@
+{
+    "label": "Personnage",
+    "sections": [
+        {
+            "title": "Biographie",
+            "fields": {
+                "birth": "Naissance",
+                "death": "Décès",
+                "dynasty": "Dynastie",
+                "father": "Père",
+                "mother": "Mère",
+                "religion": "Religion"
+            }
+        },
+        {
+            "title": "Dans la Quête",
+            "fields": {
+                "role": "Rôle",
+                "affiliation": "Affiliation",
+                "object": "Objet associé"
+            }
+        }
+    ]
+}

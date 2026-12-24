@@ -1,0 +1,23 @@
+{
+    "label": "Fonction",
+    "sections": [
+        {
+            "title": "Informations générales",
+            "fields": {
+                "institution": "Institution",
+                "creation": "Création",
+                "abolition": "Abolition",
+                "title": "Titulature",
+                "residence": "Résidence"
+            }
+        },
+        {
+            "title": "Titulaires",
+            "fields": {
+                "firstHolder": "Premier titulaire",
+                "lastHolder": "Dernier titulaire",
+                "holders": "Titulaires associés à la Quête"
+            }
+        }
+    ]
+}

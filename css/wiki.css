@@ -532,3 +532,216 @@
         padding: 6px 8px;
     }
 }
+
+/* =========================================
+   INFOBOX ENCYCLOPÉDIQUES
+   ========================================= */
+
+.infobox {
+    float: right;
+    width: 310px;
+    max-width: 42%;
+    margin: 0 0 25px 28px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.infobox[hidden] {
+    display: none;
+}
+
+.infobox-header {
+    padding: 16px 10px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        var(--purple),
+        #211529
+    );
+    border-bottom: 1px solid var(--border);
+}
+
+.infobox-header h3 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.infobox-subtitle {
+    margin-top: 5px;
+    color: var(--gold);
+    font-style: italic;
+}
+
+.infobox-image {
+    margin: 0;
+    padding: 12px;
+    text-align: center;
+}
+
+.infobox-image img {
+    display: block;
+    max-width: 100%;
+    max-height: 350px;
+    margin: auto;
+    object-fit: contain;
+}
+
+.infobox-image figcaption {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.infobox-section {
+    padding: 7px 10px;
+    background: var(--purple);
+    color: var(--gold-light);
+    text-align: center;
+    font-weight: bold;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.infobox-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.infobox-table th,
+.infobox-table td {
+    padding: 9px 10px;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid rgba(201,164,92,.12);
+}
+
+.infobox-table th {
+    width: 40%;
+    text-align: left;
+    color: var(--gold-light);
+}
+
+.infobox-table td {
+    color: var(--text);
+}
+
+/* FONCTIONS ET SUCCESSIONS */
+
+.infobox-office {
+    padding: 13px 10px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.office-title {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.office-period {
+    margin: 5px 0 12px;
+    color: var(--muted);
+}
+
+.office-succession {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.office-succession > div {
+    padding: 7px 4px;
+    background: var(--background);
+    border-radius: 3px;
+}
+
+.office-succession small {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.article-categories {
+    clear: both;
+}
+
+.encyclopedia-article {
+    display: flow-root;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .infobox {
+        float: none;
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto 25px;
+    }
+}
+/* PAGES LIÉES */
+
+.article-backlinks {
+    clear: both;
+    margin-top: 35px;
+    padding: 18px 22px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+.article-backlinks h3 {
+    margin: 0 0 10px;
+    font-size: 19px;
+}
+
+.article-backlinks p {
+    font-size: 13px;
+}
+
+.article-backlinks ul {
+    margin-bottom: 0;
+    padding-left: 22px;
+}
+
+.article-backlinks li {
+    margin: 5px 0;
+}
+/* RÉPERTOIRE DES CATÉGORIES */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(200px, 1fr)
+    );
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    transition: background .2s, border-color .2s;
+}
+
+.category-card:hover {
+    background: var(--panel-hover);
+    border-color: var(--gold);
+    text-decoration: none;
+}
+
+.category-card small {
+    color: var(--muted);
+}

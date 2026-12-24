@@ -1,0 +1,22 @@
+{
+    "label": "Institution",
+    "sections": [
+        {
+            "title": "Informations générales",
+            "fields": {
+                "foundation": "Fondation",
+                "dissolution": "Dissolution",
+                "founder": "Fondateur",
+                "location": "Siège",
+                "mission": "Mission"
+            }
+        },
+        {
+            "title": "Composition",
+            "fields": {
+                "leader": "Dirigeant",
+                "members": "Membres"
+            }
+        }
+    ]
+}

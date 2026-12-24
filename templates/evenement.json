@@ -1,0 +1,23 @@
+{
+    "label": "Événement",
+    "sections": [
+        {
+            "title": "Informations générales",
+            "fields": {
+                "date": "Date",
+                "location": "Lieu",
+                "duration": "Durée",
+                "organizer": "Organisateur",
+                "participants": "Participants"
+            }
+        },
+        {
+            "title": "Déroulement",
+            "fields": {
+                "cause": "Cause",
+                "result": "Résultat",
+                "consequences": "Conséquences"
+            }
+        }
+    ]
+}

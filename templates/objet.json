@@ -1,0 +1,24 @@
+{
+    "label": "Objet",
+    "sections": [
+        {
+            "title": "Caractéristiques",
+            "fields": {
+                "nature": "Nature",
+                "creation": "Création",
+                "creator": "Créateur",
+                "commissioner": "Commanditaire",
+                "materials": "Matériaux"
+            }
+        },
+        {
+            "title": "Histoire",
+            "fields": {
+                "owners": "Détenteurs",
+                "powers": "Pouvoirs",
+                "virtues": "Vertus",
+                "status": "Statut"
+            }
+        }
+    ]
+}

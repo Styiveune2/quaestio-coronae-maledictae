@@ -1,0 +1,25 @@
+{
+    "label": "Document",
+    "sections": [
+        {
+            "title": "Identification",
+            "fields": {
+                "originalTitle": "Titre original",
+                "nature": "Nature",
+                "author": "Auteur",
+                "recipient": "Destinataire",
+                "date": "Date",
+                "language": "Langue",
+                "conservation": "Conservation"
+            }
+        },
+        {
+            "title": "Dans la Quête",
+            "fields": {
+                "act": "Acte",
+                "role": "Rôle",
+                "associatedArticles": "Articles associés"
+            }
+        }
+    ]
+}

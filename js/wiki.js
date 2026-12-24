@@ -21,6 +21,12 @@ const Wiki = {
             if (params.has("missing")) {
                 this.renderMissing(params.get("missing"));
 
+            } else if (params.has("categories")) {
+                this.renderCategoryDirectory();
+
+            } else if (params.has("random")) {
+                this.openRandomArticle();
+
             } else if (params.has("category")) {
                 this.renderIndex(params.get("category"));
 
@@ -83,8 +89,19 @@ const Wiki = {
             );
 
         this.renderNotice(article);
+
+         await WikiInfobox.render(
+             article,
+             this.articles
+         );
+
         this.renderTOC();
         this.renderCategories(article);
+
+        await WikiBacklinks.render(
+            article,
+            this.articles
+        );
     },
 
     renderNotice(article) {
@@ -226,6 +243,92 @@ const Wiki = {
         });
 
         body.append(list);
+    },
+
+    renderCategoryDirectory() {
+
+        document.title =
+            "Catégories — Qvaestio Coronæ Maledictæ";
+
+        document.getElementById("article-title")
+            .textContent = "Catégories";
+
+        const body = document.getElementById(
+            "article-body"
+        );
+
+        const categories = new Map();
+
+        this.articles.forEach(article => {
+
+            (article.categories || []).forEach(category => {
+
+                categories.set(
+                    category,
+                    (categories.get(category) || 0) + 1
+                );
+            });
+        });
+
+        const description = document.createElement("p");
+
+        description.className = "muted";
+
+        description.textContent =
+            categories.size + " catégories encyclopédiques.";
+
+        body.replaceChildren(description);
+
+        const grid = document.createElement("div");
+
+        grid.className = "category-grid";
+
+        [...categories.entries()]
+            .sort((a, b) =>
+                a[0].localeCompare(b[0], "fr")
+            )
+            .forEach(([category, count]) => {
+
+                const card = document.createElement("a");
+
+                card.className = "category-card";
+
+                card.href = "article.html?category=" +
+                    encodeURIComponent(category);
+
+                const title = document.createElement("strong");
+
+                title.textContent = category;
+
+                const number = document.createElement("small");
+
+                number.textContent = count +
+                    (count === 1 ? " article" : " articles");
+
+                card.append(title, number);
+                grid.append(card);
+            });
+
+        body.append(grid);
+    },
+
+    openRandomArticle() {
+
+        if (!this.articles.length) {
+            this.renderIndex();
+            return;
+        }
+
+        const index = Math.floor(
+            Math.random() * this.articles.length
+        );
+
+        const article = this.articles[index];
+
+        window.location.replace(
+            "article.html?id=" +
+            encodeURIComponent(article.id)
+        );
     },
 
     renderMissing(title) {
