@@ -1,0 +1,534 @@
+
+/* EN-TÊTE */
+
+.wiki-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 24px 32px;
+    background: linear-gradient(
+        110deg,
+        #211529,
+        #100d13
+    );
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: var(--gold-light);
+}
+
+.brand:hover {
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 85px;
+    max-height: 100px;
+    object-fit: contain;
+}
+
+.brand-subtitle {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+}
+
+.brand h1 {
+    margin: 5px 0;
+    font-size: clamp(18px, 2.3vw, 29px);
+    letter-spacing: 1.5px;
+}
+
+.brand-motto {
+    font-style: italic;
+    color: var(--gold);
+    font-size: 14px;
+}
+
+.search-container {
+    flex: 1;
+    max-width: 320px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text);
+}
+
+/* STRUCTURE PRINCIPALE */
+
+.wiki-layout {
+    display: grid;
+    grid-template-columns: 235px minmax(0, 1fr);
+    min-height: 80vh;
+    max-width: 1600px;
+    margin: auto;
+}
+
+/* MENU LATÉRAL */
+
+.sidebar {
+    padding: 24px 20px;
+    border-right: 1px solid var(--border);
+    background: #141018;
+}
+
+.sidebar h3 {
+    margin: 25px 0 10px;
+    padding-bottom: 7px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+}
+
+.sidebar h3:first-child {
+    margin-top: 0;
+}
+
+.sidebar nav a,
+.sidebar nav span {
+    display: block;
+    padding: 5px 10px;
+    font-size: 14px;
+}
+
+.sidebar nav span {
+    color: var(--muted);
+}
+
+.sidebar nav a:hover {
+    background: var(--panel-hover);
+    text-decoration: none;
+}
+
+.sidebar nav .active {
+    background: var(--purple);
+    border-left: 2px solid var(--gold);
+    color: var(--gold-light);
+}
+
+.sidebar-footer {
+    margin-top: 35px;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+/* CONTENU */
+
+.wiki-content {
+    min-width: 0;
+    padding: 30px 40px;
+}
+
+.welcome {
+    text-align: center;
+    padding: 32px 24px;
+    background: radial-gradient(
+        ellipse at top,
+        #321b40,
+        var(--panel)
+    );
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.welcome h2 {
+    margin: 12px 0;
+    font-size: 30px;
+}
+
+.welcome p {
+    max-width: 700px;
+    margin: auto;
+}
+
+/* ARTICLE À LA UNE */
+
+.featured-article {
+    margin-top: 28px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--panel);
+}
+
+.section-label {
+    padding: 9px 18px;
+    background: var(--purple);
+    color: var(--gold-light);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.featured-content {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 22px;
+}
+
+.featured-image {
+    width: 200px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.featured-content h2 {
+    margin-top: 0;
+}
+
+/* PORTAILS */
+
+.section-heading {
+    margin-top: 35px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.portal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.portal {
+    padding: 22px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    transition: background .2s, border-color .2s;
+}
+
+.portal:hover {
+    background: var(--panel-hover);
+    border-color: var(--gold);
+}
+
+.portal-symbol {
+    color: var(--gold);
+    font-size: 28px;
+}
+
+.portal h3 {
+    margin: 8px 0;
+}
+
+.portal p {
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.portal .gems {
+    justify-content: flex-start;
+    padding-left: 3px;
+    min-height: 46px;
+}
+
+/* MÉMORIAL */
+
+.memorial {
+    margin-top: 35px;
+    padding: 28px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.memorial h2 {
+    letter-spacing: 3px;
+    font-size: 20px;
+}
+
+.memorial p {
+    font-style: italic;
+    color: var(--gold);
+}
+
+/* PIED DE PAGE */
+
+.wiki-footer {
+    padding: 25px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.wiki-footer p {
+    margin: 5px;
+}
+
+.wiki-footer small {
+    color: var(--muted);
+}
+
+/* ADAPTATION MOBILE */
+
+@media (max-width: 800px) {
+    .wiki-header {
+        padding: 18px;
+    }
+
+    .search-container {
+        max-width: none;
+        flex-basis: 100%;
+    }
+
+    .wiki-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar nav {
+        columns: 2;
+    }
+
+    .sidebar h3 {
+        break-after: avoid;
+    }
+
+    .wiki-content {
+        padding: 20px;
+    }
+
+    .featured-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .featured-image {
+        width: 100%;
+        max-width: 350px;
+        align-self: center;
+    }
+}
+
+@media (max-width: 500px) {
+    .portal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-logo {
+        width: 55px;
+    }
+
+    .welcome h2 {
+        font-size: 24px;
+    }
+}
+
+/* =========================================
+   v0.2 — ENCYCLOPÆDIA
+   ========================================= */
+
+.encyclopedia-article {
+    min-height: 65vh;
+}
+
+.article-header {
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.article-header h2 {
+    font-size: 36px;
+    margin: 8px 0;
+}
+
+.article-breadcrumb {
+    color: var(--gold);
+    font-size: 13px;
+}
+
+.article-subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    font-style: italic;
+}
+
+.article-notice {
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    background: var(--panel);
+    border-left: 3px solid var(--gold);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* SOMMAIRE */
+
+.article-toc {
+    display: table;
+    min-width: 220px;
+    max-width: 100%;
+    margin: 20px 0 30px;
+    padding: 18px 24px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.article-toc[hidden] {
+    display: none;
+}
+
+.article-toc ol {
+    margin-bottom: 0;
+    padding-left: 22px;
+}
+
+.article-toc li {
+    padding: 3px 0;
+}
+
+.toc-subsection {
+    margin-left: 16px;
+    font-size: 13px;
+}
+
+/* TEXTE ENCYCLOPÉDIQUE */
+
+.article-body {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.article-body h2 {
+    margin-top: 32px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    font-size: 25px;
+}
+
+.article-body h3 {
+    margin-top: 24px;
+    font-size: 20px;
+}
+
+.article-body blockquote {
+    margin: 20px 0;
+    padding: 12px 20px;
+    border-left: 3px solid var(--gold);
+    background: var(--panel);
+    font-style: italic;
+}
+
+.article-body img {
+    max-width: 100%;
+    border-radius: 4px;
+}
+
+/* LIENS INTERNES */
+
+.wiki-link {
+    color: var(--link);
+}
+
+.wiki-link:hover {
+    text-decoration: underline;
+}
+
+.wiki-link.missing-link {
+    color: var(--missing-link);
+}
+
+/* TABLEAUX */
+
+.article-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+.article-body th,
+.article-body td {
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    text-align: left;
+}
+
+.article-body th {
+    background: var(--purple);
+    color: var(--gold-light);
+}
+
+.article-body td {
+    background: var(--panel);
+}
+
+/* CATÉGORIES */
+
+.article-categories {
+    margin-top: 40px;
+    padding: 14px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.article-categories a {
+    display: inline-block;
+    margin: 4px 8px;
+}
+
+/* ARTICLES MANQUANTS */
+
+.missing-article {
+    padding: 25px;
+    background: var(--panel);
+    border: 1px solid var(--missing-link);
+    border-radius: 5px;
+}
+
+.missing-article h3 {
+    margin-top: 0;
+    color: var(--missing-link);
+}
+
+/* INDEX */
+
+.article-index li {
+    margin: 10px 0;
+}
+
+@media (max-width: 600px) {
+    .article-header h2 {
+        font-size: 28px;
+    }
+
+    .article-body {
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .article-body th,
+    .article-body td {
+        padding: 6px 8px;
+    }
+}

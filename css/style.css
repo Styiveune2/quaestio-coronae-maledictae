@@ -1,0 +1,116 @@
+
+:root {
+    --background: #100d13;
+    --panel: #1b151f;
+    --panel-hover: #261d2d;
+    --purple: #321b40;
+
+    --gold: #c9a45c;
+    --gold-light: #ead09a;
+    --border: #59452e;
+
+    --text: #e8dfd0;
+    --muted: #9c909e;
+
+    --joy: #e9b63c;
+    --faith: #ae72df;
+    --kindness: #e88eae;
+    --wisdom: #548bea;
+
+    --link: #d7b875;
+    --missing-link: #d78a8a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+h1, h2, h3, h4 {
+    color: var(--gold-light);
+    line-height: 1.3;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+img {
+    max-width: 100%;
+}
+
+input, button {
+    font: inherit;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.ornament {
+    color: var(--gold);
+    margin-top: 20px;
+    letter-spacing: 4px;
+}
+
+.gems {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 10px;
+}
+
+.gem {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    transform: rotate(45deg);
+    border: 1px solid rgba(255,255,255,.5);
+    background: var(--gem-color);
+    box-shadow: 0 0 12px var(--gem-color);
+}
+
+.joy {
+    --gem-color: var(--joy);
+}
+
+.faith {
+    --gem-color: var(--faith);
+}
+
+.kindness {
+    --gem-color: var(--kindness);
+}
+
+.wisdom {
+    --gem-color: var(--wisdom);
+}
+
+::selection {
+    background: var(--purple);
+    color: var(--gold-light);
+}

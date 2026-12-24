@@ -1,0 +1,264 @@
+
+const Wiki = {
+
+    articles: [],
+
+    async init() {
+
+        try {
+            const response = await fetch("data/articles.json");
+
+            if (!response.ok) {
+                throw new Error("Registre inaccessible.");
+            }
+
+            this.articles = await response.json();
+
+            const params = new URLSearchParams(
+                window.location.search
+            );
+
+            if (params.has("missing")) {
+                this.renderMissing(params.get("missing"));
+
+            } else if (params.has("category")) {
+                this.renderIndex(params.get("category"));
+
+            } else if (params.has("index")) {
+                this.renderIndex();
+
+            } else if (params.has("id")) {
+                await this.loadArticle(params.get("id"));
+
+            } else {
+                this.renderIndex();
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            document.getElementById("article-title")
+                .textContent = "Erreur de chargement";
+
+            document.getElementById("article-body")
+                .textContent =
+                    "Impossible de charger les archives. " +
+                    "Vérifiez les fichiers et le serveur local.";
+        }
+    },
+
+    async loadArticle(id) {
+
+        const article = this.articles.find(
+            item => item.id === id
+        );
+
+        if (!article) {
+            this.renderMissing(id);
+            return;
+        }
+
+        const response = await fetch(article.path);
+
+        if (!response.ok) {
+            throw new Error("Article inaccessible.");
+        }
+
+        const markdown = await response.text();
+
+        document.title =
+            article.title + " — Qvaestio Coronæ Maledictæ";
+
+        document.getElementById("article-title")
+            .textContent = article.title;
+
+        document.getElementById("article-breadcrumb")
+            .textContent = article.categories?.[0] || "";
+
+        document.getElementById("article-body")
+            .innerHTML = WikiMarkdown.render(
+                markdown,
+                this.articles
+            );
+
+        this.renderNotice(article);
+        this.renderTOC();
+        this.renderCategories(article);
+    },
+
+    renderNotice(article) {
+
+        const notice = document.getElementById(
+            "article-notice"
+        );
+
+        if (article.universe === "in-universo") {
+
+            notice.className = "article-notice";
+
+            notice.textContent =
+                "In universo — Cet article peut contenir " +
+                "des éléments fictifs propres à la Quête.";
+        }
+    },
+
+    renderTOC() {
+
+        const body = document.getElementById(
+            "article-body"
+        );
+
+        const toc = document.getElementById(
+            "article-toc"
+        );
+
+        const headings = body.querySelectorAll("h2, h3");
+
+        if (headings.length < 2) {
+            toc.hidden = true;
+            return;
+        }
+
+        toc.innerHTML = "<strong>Sommaire</strong>";
+
+        const list = document.createElement("ol");
+
+        headings.forEach((heading, index) => {
+
+            heading.id = "section-" + (index + 1);
+
+            const item = document.createElement("li");
+
+            if (heading.tagName === "H3") {
+                item.classList.add("toc-subsection");
+            }
+
+            const link = document.createElement("a");
+
+            link.href = "#" + heading.id;
+            link.textContent = heading.textContent;
+
+            item.append(link);
+            list.append(item);
+        });
+
+        toc.append(list);
+        toc.hidden = false;
+    },
+
+    renderCategories(article) {
+
+        const container = document.getElementById(
+            "article-categories"
+        );
+
+        if (!article.categories?.length) {
+            return;
+        }
+
+        container.innerHTML = "<strong>Catégories :</strong> ";
+
+        article.categories.forEach(category => {
+
+            const link = document.createElement("a");
+
+            link.href = "article.html?category=" +
+                encodeURIComponent(category);
+
+            link.textContent = category;
+
+            container.append(link);
+        });
+
+        container.hidden = false;
+    },
+
+    renderIndex(category = null) {
+
+        const title = category
+            ? "Catégorie : " + category
+            : "Index des articles";
+
+        document.title =
+            title + " — Qvaestio Coronæ Maledictæ";
+
+        document.getElementById("article-title")
+            .textContent = title;
+
+        const body = document.getElementById(
+            "article-body"
+        );
+
+        const articles = this.articles
+            .filter(article =>
+                !category ||
+                article.categories?.includes(category)
+            )
+            .sort((a, b) =>
+                a.title.localeCompare(b.title, "fr")
+            );
+
+        const count = document.createElement("p");
+
+        count.className = "muted";
+        count.textContent =
+            articles.length + " article(s) disponible(s).";
+
+        body.replaceChildren(count);
+
+        const list = document.createElement("ul");
+
+        list.className = "article-index";
+
+        articles.forEach(article => {
+
+            const item = document.createElement("li");
+            const link = document.createElement("a");
+
+            link.href = "article.html?id=" +
+                encodeURIComponent(article.id);
+
+            link.textContent = article.title;
+
+            item.append(link);
+            list.append(item);
+        });
+
+        body.append(list);
+    },
+
+    renderMissing(title) {
+
+        document.getElementById("article-title")
+            .textContent = title;
+
+        const body = document.getElementById(
+            "article-body"
+        );
+
+        body.innerHTML = `
+            <div class="missing-article">
+                <h3>Article non créé</h3>
+
+                <p>
+                    Cette page ne fait pas encore partie
+                    de notre encyclopédie.
+                </p>
+
+                <p>
+                    Elle pourra être créée lors d'une
+                    prochaine contribution.
+                </p>
+
+                <a href="article.html?index=all">
+                    Consulter les articles existants
+                </a>
+            </div>
+        `;
+    }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+    Wiki.init();
+});
