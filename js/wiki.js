@@ -6,13 +6,7 @@ const Wiki = {
     async init() {
 
         try {
-            const response = await fetch("data/articles.json");
-
-            if (!response.ok) {
-                throw new Error("Registre inaccessible.");
-            }
-
-            this.articles = await response.json();
+            this.articles = await WikiRepository.getArticles();
 
             const params = new URLSearchParams(
                 window.location.search
@@ -65,13 +59,7 @@ const Wiki = {
             return;
         }
 
-        const response = await fetch(article.path);
-
-        if (!response.ok) {
-            throw new Error("Article inaccessible.");
-        }
-
-        const markdown = await response.text();
+        const markdown = article.content || "";
 
         document.title =
             article.title + " — Qvaestio Coronæ Maledictæ";

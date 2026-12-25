@@ -41,16 +41,15 @@ const WikiInfobox = {
 
         try {
 
-            const [template, data] = await Promise.all([
-                this.fetchJSON(
-                    "templates/" + article.type + ".json"
-                ),
-                this.fetchJSON(
-                    "data/infoboxes/" + article.id + ".json"
-                )
-            ]);
+            const template = await this.fetchJSON(
+               "templates/" +
+               encodeURIComponent(article.type) +
+               ".json"
+            );
 
-            if (!template || !data) return;
+            const data = article.infobox || {};
+
+            if (!template || !Object.keys(data).length) return;
 
             const header = document.createElement("div");
 
