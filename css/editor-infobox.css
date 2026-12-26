@@ -1,0 +1,259 @@
+
+/* ==========================================
+   TABVLAE ENCYCLOPAEDICAE
+   Editeur d'infoboxes
+   ========================================== */
+
+#infobox-section .infobox-toggle {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+
+    color: var(--gold-light);
+
+}
+
+.infobox-toggle input {
+
+    width: 18px;
+    height: 18px;
+
+    accent-color: var(--gold);
+
+}
+
+.infobox-editor-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 340px);
+
+    gap: 25px;
+
+    margin-top: 20px;
+
+    align-items: start;
+
+}
+
+.infobox-form-panel,
+.infobox-preview-panel {
+
+    min-width: 0;
+
+}
+
+.infobox-form-panel h3 {
+
+    color: var(--gold-light);
+
+    font-size: 19px;
+
+    padding-bottom: 8px;
+    margin-top: 25px;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.infobox-form-panel h3:first-child {
+
+    margin-top: 0;
+
+}
+
+.infobox-form-panel input[type="text"],
+.infobox-form-panel textarea {
+
+    box-sizing: border-box;
+    width: 100%;
+
+    margin-bottom: 12px;
+
+}
+
+.infobox-form-panel textarea {
+
+    min-height: 65px;
+    resize: vertical;
+
+}
+
+.infobox-media-placeholder {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 25px;
+
+    background: var(--background);
+
+    border: 1px dashed var(--border);
+
+    color: var(--muted);
+
+    text-align: center;
+
+}
+
+.media-symbol {
+
+    font-size: 36px;
+    color: var(--gold);
+
+}
+
+.infobox-media-placeholder strong {
+
+    color: var(--gold-light);
+
+}
+
+.infobox-office-card {
+
+    padding: 15px;
+
+    margin-bottom: 15px;
+
+    background: var(--background);
+
+    border: 1px solid var(--border);
+
+    border-radius: 4px;
+
+}
+
+.infobox-office-header {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+
+    color: var(--gold-light);
+
+}
+
+.infobox-office-actions {
+
+    display: flex;
+    gap: 5px;
+
+}
+
+.infobox-office-actions button {
+
+    padding: 5px 9px;
+
+    border: 1px solid var(--border);
+    border-radius: 3px;
+
+    background: var(--panel);
+
+    color: var(--gold-light);
+
+    cursor: pointer;
+
+}
+
+.infobox-office-actions button:hover {
+
+    background: var(--purple);
+
+}
+
+.infobox-office-actions button:disabled {
+
+    opacity: .35;
+    cursor: not-allowed;
+
+}
+
+.infobox-office-actions .remove-office {
+
+    color: #d78a8a;
+
+}
+
+#infobox-add-office {
+
+    width: 100%;
+
+}
+
+.infobox-preview-panel {
+
+    position: sticky;
+    top: 20px;
+
+    border: 1px solid var(--border);
+
+    background: var(--background);
+
+}
+
+.infobox-preview-content {
+
+    padding: 12px;
+
+    overflow-wrap: anywhere;
+
+}
+
+#infobox-editor .infobox {
+
+    float: none;
+
+    width: 100%;
+    max-width: 100%;
+
+    box-sizing: border-box;
+
+    margin: 0;
+
+}
+
+#infobox-editor .infobox a {
+
+    cursor: default;
+
+}
+
+#infobox-error {
+
+    color: #d78a8a;
+
+    margin-top: 15px;
+
+}
+
+@media (max-width: 850px) {
+
+    .infobox-editor-layout {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+    }
+
+    .infobox-preview-panel {
+
+        position: static;
+
+    }
+
+}
+

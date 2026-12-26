@@ -175,7 +175,7 @@ const WikiEditor = {
 
             content: this.field("article-content").value,
 
-            infobox: {},
+            infobox: WikiInfoboxEditor.collect(),
 
             status: status,
 

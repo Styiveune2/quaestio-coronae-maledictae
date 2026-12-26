@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="css/wiki.css">
     <link rel="stylesheet" href="css/editor-tools.css">
     <link rel="stylesheet" href="css/editor-visual.css">
+    <link rel="stylesheet" href="css/editor-infobox.css">
 
     <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -40,6 +41,8 @@
     <script defer src="https://cdn.jsdelivr.net/npm/turndown-plugin-gfm@1.0.2/dist/turndown-plugin-gfm.js"></script>
 
     <script defer src="js/editor-visual.js"></script>
+    <script defer src="js/infobox.js"></script>
+    <script defer src="js/editor-infobox.js"></script>
 
 </head>
 
@@ -235,7 +238,138 @@
 
                 </fieldset>
 
-                
+      
+
+<fieldset class="editor-section"
+          id="infobox-section">
+
+    <legend>
+        Tabulæ Encyclopædicæ — Infobox
+    </legend>
+
+    <label class="infobox-toggle">
+
+        <input type="checkbox"
+               id="infobox-enabled">
+
+        Ajouter une fiche encyclopédique
+
+    </label>
+
+    <p class="muted" id="infobox-description">
+
+        Les champs proposés dépendent du type
+        d'article sélectionné.
+
+    </p>
+
+    <div id="infobox-editor" hidden>
+
+        <div class="infobox-editor-layout">
+
+            <div class="infobox-form-panel">
+
+                <h3>Identitas</h3>
+
+                <label for="infobox-title">
+                    Titre principal
+                </label>
+
+                <input type="text"
+                       id="infobox-title"
+                       placeholder="Titre de l'article">
+
+                <label for="infobox-subtitle">
+                    Sous-titre
+                </label>
+
+                <input type="text"
+                       id="infobox-subtitle"
+                       placeholder="Titulature, nom original...">
+
+                <h3>Illustratio</h3>
+
+                <div class="infobox-media-placeholder">
+
+                    <span class="media-symbol">▧</span>
+
+                    <strong>
+                        Bibliothèque multimédia
+                    </strong>
+
+                    <small>
+                        Disponible prochainement
+                        dans Mediatheca.
+                    </small>
+
+                </div>
+
+                <label for="infobox-caption">
+                    Légende de l'illustration
+                </label>
+
+                <input type="text"
+                       id="infobox-caption"
+                       placeholder="Description de l'image">
+
+                <section id="infobox-offices-section"
+                         hidden>
+
+                    <h3>Officia — Fonctions</h3>
+
+                    <div id="infobox-offices"></div>
+
+                    <button type="button"
+                            id="infobox-add-office"
+                            class="editor-button">
+
+                        + Ajouter une fonction
+
+                    </button>
+
+                </section>
+
+                <div id="infobox-dynamic-fields"></div>
+
+                <p class="muted">
+
+                    Les liens encyclopédiques
+                    [[Titre de l'article]] sont
+                    également acceptés dans les champs.
+
+                </p>
+
+            </div>
+
+            <div class="infobox-preview-panel">
+
+                <div class="preview-heading">
+                    APERÇU DE L'INFOBOX
+                </div>
+
+                <div class="infobox-preview-content">
+
+                    <aside id="article-infobox"
+                           class="infobox"
+                           aria-label="Aperçu de la fiche"
+                           hidden>
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <p id="infobox-error"
+           role="alert"
+           hidden>
+        </p>
+
+    </div>
+
+</fieldset>
+             
 <fieldset class="editor-section">
 
     <legend>Ars Scribendi — Rédaction</legend>
