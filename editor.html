@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="css/editor.css">
     <link rel="stylesheet" href="css/wiki.css">
     <link rel="stylesheet" href="css/editor-tools.css">
+    <link rel="stylesheet" href="css/editor-visual.css">
 
     <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -34,6 +35,11 @@
     <script defer src="js/markdown.js"></script>
 
     <script defer src="js/editor-tools.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/turndown@7.2.0/dist/turndown.js"></script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/turndown-plugin-gfm@1.0.2/dist/turndown-plugin-gfm.js"></script>
+
+    <script defer src="js/editor-visual.js"></script>
 
 </head>
 
@@ -239,6 +245,13 @@
          aria-label="Mode de rédaction">
 
         <button type="button"
+                class="editor-mode"
+                data-mode="visual"
+                aria-pressed="false">
+            Éditeur visuel
+        </button>
+
+        <button type="button"
                 class="editor-mode active"
                 data-mode="source"
                 aria-pressed="true">
@@ -368,6 +381,142 @@
 
     <div id="editor-workspace"
          class="editor-workspace mode-source">
+
+        
+<div id="editor-visual-panel" hidden>
+
+    <div id="visual-toolbar"
+         class="editor-toolbar"
+         role="group"
+         aria-label="Outils de rédaction visuelle">
+
+        <button type="button"
+                data-visual-command="bold"
+                title="Gras">
+            <strong>G</strong>
+        </button>
+
+        <button type="button"
+                data-visual-command="italic"
+                title="Italique">
+            <em>I</em>
+        </button>
+
+        <button type="button"
+                data-visual-command="strikeThrough"
+                title="Texte barré">
+            <s>S</s>
+        </button>
+
+        <span class="toolbar-separator"></span>
+
+        <button type="button"
+                data-visual-command="formatBlock"
+                data-value="p"
+                title="Paragraphe">
+            ¶
+        </button>
+
+        <button type="button"
+                data-visual-command="formatBlock"
+                data-value="h2"
+                title="Titre de section">
+            H2
+        </button>
+
+        <button type="button"
+                data-visual-command="formatBlock"
+                data-value="h3"
+                title="Sous-section">
+            H3
+        </button>
+
+        <span class="toolbar-separator"></span>
+
+        <button type="button"
+                data-visual-command="insertUnorderedList">
+            • Liste
+        </button>
+
+        <button type="button"
+                data-visual-command="insertOrderedList">
+            1. Liste
+        </button>
+
+        <button type="button"
+                data-visual-command="formatBlock"
+                data-value="blockquote"
+                title="Citation">
+            ❝
+        </button>
+
+        <span class="toolbar-separator"></span>
+
+        <button type="button"
+                data-visual-action="wikilink">
+            Lien wiki
+        </button>
+
+        <button type="button"
+                data-visual-action="external">
+            URL
+        </button>
+
+        <button type="button"
+                data-visual-action="table">
+            ▦ Tableau
+        </button>
+
+        <button type="button"
+                data-visual-command="insertHorizontalRule">
+            ─
+        </button>
+
+        <span class="toolbar-separator"></span>
+
+        <button type="button"
+                data-visual-command="undo"
+                title="Annuler">
+            ↶
+        </button>
+
+        <button type="button"
+                data-visual-command="redo"
+                title="Rétablir">
+            ↷
+        </button>
+
+        <button type="button"
+                data-visual-command="removeFormat"
+                title="Effacer la mise en forme">
+            Tx
+        </button>
+
+    </div>
+
+    <div id="editor-visual"
+         class="article-body visual-editable"
+         contenteditable="true"
+         role="textbox"
+         aria-label="Contenu encyclopédique"
+         aria-multiline="true"
+         spellcheck="true"
+         data-placeholder="Commence ici la rédaction de ton article...">
+    </div>
+
+    <div class="visual-footer">
+
+        <span>EDITOR VISVALIS</span>
+
+        <span id="visual-sync-status"
+              aria-live="polite">
+            Prêt
+        </span>
+
+    </div>
+
+</div>
+
 
         <div id="editor-source-panel">
 

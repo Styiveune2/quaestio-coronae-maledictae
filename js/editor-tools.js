@@ -86,56 +86,90 @@ const WikiEditorTools = {
 
     },
 
-    setMode(mode) {
+    
+setMode(mode) {
 
-        if (!["source", "split", "preview"].includes(mode)) {
+    if (
+        !["source", "split", "preview", "visual"]
+            .includes(mode)
+    ) {
 
-            return;
+        return;
 
-        }
+    }
 
-        this.mode = mode;
+    if (mode === this.mode) return;
 
-        const workspace =
-            document.getElementById("editor-workspace");
+    if (this.mode === "visual") {
 
-        workspace.className =
-            "editor-workspace mode-" + mode;
+        if (!WikiVisualEditor.leave()) return;
 
-        document.getElementById("editor-source-panel")
-            .hidden = mode === "preview";
+    }
 
-        document.getElementById("editor-preview-panel")
-            .hidden = mode === "source";
+    if (mode === "visual") {
 
-        document.getElementById("editor-toolbar")
-            .hidden = mode === "preview";
+        if (!WikiVisualEditor.enter()) return;
 
-        document.querySelectorAll(".editor-mode")
-            .forEach(button => {
+    }
 
-                const active =
-                    button.dataset.mode === mode;
+    this.mode = mode;
 
-                button.classList.toggle(
-                    "active",
-                    active
-                );
+    const workspace =
+        document.getElementById("editor-workspace");
 
-                button.setAttribute(
-                    "aria-pressed",
-                    String(active)
-                );
+    workspace.className =
+        "editor-workspace mode-" + mode;
 
-            });
+    document.getElementById("editor-source-panel")
+        .hidden =
+            mode === "preview" ||
+            mode === "visual";
 
-        if (mode !== "source") {
+    document.getElementById("editor-preview-panel")
+        .hidden =
+            mode === "source" ||
+            mode === "visual";
 
-            this.updatePreview();
+    document.getElementById("editor-visual-panel")
+        .hidden = mode !== "visual";
 
-        }
+    document.getElementById("editor-toolbar")
+        .hidden =
+            mode === "preview" ||
+            mode === "visual";
 
-    },
+    document.querySelectorAll(".editor-mode")
+        .forEach(button => {
+
+            const active =
+                button.dataset.mode === mode;
+
+            button.classList.toggle(
+                "active",
+                active
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
+
+        });
+
+    if (mode === "split" || mode === "preview") {
+
+        this.updatePreview();
+
+    }
+
+    if (mode === "visual") {
+
+        WikiVisualEditor.surface.focus();
+
+    }
+
+},
+
 
     /* ======================================
        BARRE D'OUTILS
@@ -581,7 +615,10 @@ const WikiEditorTools = {
 
         clearTimeout(this.previewTimer);
 
-        if (this.mode === "source") return;
+        if (
+             this.mode !== "split" &&
+             this.mode !== "preview"
+        ) return;
 
         this.previewTimer = setTimeout(() => {
 
