@@ -16,6 +16,8 @@
     <link rel="stylesheet" href="css/account.css">
     <link rel="stylesheet" href="css/scriptorium.css">
     <link rel="stylesheet" href="css/editor.css">
+    <link rel="stylesheet" href="css/wiki.css">
+    <link rel="stylesheet" href="css/editor-tools.css">
 
     <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -25,6 +27,13 @@
     <script defer src="js/account.js"></script>
     <script defer src="js/repository.js"></script>
     <script defer src="js/editor.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+    <script defer src="js/markdown.js"></script>
+
+    <script defer src="js/editor-tools.js"></script>
 
 </head>
 
@@ -220,29 +229,188 @@
 
                 </fieldset>
 
-                <fieldset class="editor-section">
+                
+<fieldset class="editor-section">
 
-                    <legend>Textus — Contenu</legend>
+    <legend>Ars Scribendi — Rédaction</legend>
 
-                    <label for="article-content">
-                        Texte encyclopédique (Markdown)
-                    </label>
+    <div class="editor-mode-tabs"
+         role="group"
+         aria-label="Mode de rédaction">
 
-                    <textarea id="article-content"
-                              rows="18"
-                              placeholder="Commence ici la rédaction..."></textarea>
+        <button type="button"
+                class="editor-mode active"
+                data-mode="source"
+                aria-pressed="true">
+            Code source
+        </button>
 
-                    <small class="muted">
-                        Les liens internes utilisent la syntaxe
-                        [[Titre de l'article]].
-                    </small>
+        <button type="button"
+                class="editor-mode"
+                data-mode="split"
+                aria-pressed="false">
+            Mode mixte
+        </button>
 
-                    <p id="editor-counter"
-                       class="muted">
-                        0 mot · 0 caractère
-                    </p>
+        <button type="button"
+                class="editor-mode"
+                data-mode="preview"
+                aria-pressed="false">
+            Aperçu
+        </button>
 
-                </fieldset>
+    </div>
+
+    <div id="editor-toolbar"
+         class="editor-toolbar"
+         role="group"
+         aria-label="Outils de rédaction">
+
+        <button type="button"
+                data-tool="bold"
+                title="Gras"
+                aria-label="Gras">
+            <strong>G</strong>
+        </button>
+
+        <button type="button"
+                data-tool="italic"
+                title="Italique"
+                aria-label="Italique">
+            <em>I</em>
+        </button>
+
+        <button type="button"
+                data-tool="strike"
+                title="Texte barré"
+                aria-label="Texte barré">
+            <s>S</s>
+        </button>
+
+        <span class="toolbar-separator"></span>
+
+        <button type="button"
+                data-tool="h2"
+                title="Titre de section">
+            H2
+        </button>
+
+        <button type="button"
+                data-tool="h3"
+                title="Sous-section">
+            H3
+        </button>
+
+        <span class="toolbar-separator"></span>
+
+        <button type="button"
+                data-tool="list"
+                title="Liste à puces"
+                aria-label="Liste à puces">
+            • Liste
+        </button>
+
+        <button type="button"
+                data-tool="numbered"
+                title="Liste numérotée">
+            1. Liste
+        </button>
+
+        <button type="button"
+                data-tool="quote"
+                title="Citation">
+            ❝
+        </button>
+
+        <span class="toolbar-separator"></span>
+
+        <button type="button"
+                data-tool="wikilink"
+                title="Lien encyclopédique">
+            Lien wiki
+        </button>
+
+        <button type="button"
+                data-tool="external"
+                title="Lien externe">
+            URL
+        </button>
+
+        <button type="button"
+                data-tool="table"
+                title="Insérer un tableau">
+            ▦ Tableau
+        </button>
+
+        <button type="button"
+                data-tool="rule"
+                title="Séparateur horizontal">
+            ─
+        </button>
+
+        <span class="toolbar-separator"></span>
+
+        <button type="button"
+                data-tool="undo"
+                title="Annuler"
+                aria-label="Annuler">
+            ↶
+        </button>
+
+        <button type="button"
+                data-tool="redo"
+                title="Rétablir"
+                aria-label="Rétablir">
+            ↷
+        </button>
+
+    </div>
+
+    <div id="editor-workspace"
+         class="editor-workspace mode-source">
+
+        <div id="editor-source-panel">
+
+            <label for="article-content">
+                Texte encyclopédique (Markdown)
+            </label>
+
+            <textarea id="article-content"
+                      rows="20"
+                      spellcheck="true"
+                      placeholder="Commence ici la rédaction..."></textarea>
+
+        </div>
+
+        <div id="editor-preview-panel" hidden>
+
+            <div class="preview-heading">
+                APERÇU ENCYCLOPÉDIQUE
+            </div>
+
+            <div id="editor-preview"
+                 class="article-body">
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="editor-statusbar">
+
+        <small>
+            Les liens internes utilisent la syntaxe
+            [[Titre de l'article]].
+        </small>
+
+        <small id="editor-counter">
+            0 mot · 0 caractère
+        </small>
+
+    </div>
+
+</fieldset>
+
 
                 <p id="editor-message"
                    role="status"
