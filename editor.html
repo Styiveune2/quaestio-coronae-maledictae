@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Nova Pagina — Scriptorium</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/account.css">
+    <link rel="stylesheet" href="css/scriptorium.css">
+    <link rel="stylesheet" href="css/editor.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script defer src="js/config.js"></script>
+    <script defer src="js/supabase.js"></script>
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/account.js"></script>
+    <script defer src="js/repository.js"></script>
+    <script defer src="js/editor.js"></script>
+
+</head>
+
+<body>
+
+    <header class="scriptorium-header">
+
+        <a href="scriptorium.html"
+           class="scriptorium-brand">
+
+            <img src="assets/sceaux/armoiries.png"
+                 alt="Armoiries du wiki">
+
+            <div>
+                <span class="eyebrow">SCRIPTORIVM</span>
+                <h1>NOVA PAGINA</h1>
+                <p>Verba manent, memoria vivit.</p>
+            </div>
+
+        </a>
+
+        <div id="wiki-account"
+             class="wiki-account"
+             aria-live="polite">
+        </div>
+
+    </header>
+
+    <main class="scriptorium-main">
+
+        <section id="editor-loading">
+            <h2>Verificatio</h2>
+            <p>Vérification des autorisations...</p>
+        </section>
+
+        <section id="editor-denied" hidden>
+
+            <h2>Accessvs negatvs</h2>
+
+            <p>Cette page est réservée à l'administration.</p>
+
+            <a href="index.html">Retour à l'encyclopédie</a>
+
+        </section>
+
+        <section id="editor-panel" hidden>
+
+            <a href="scriptorium.html">
+                ← Retour au Scriptorium
+            </a>
+
+            <h2>Créer un article</h2>
+
+            <form id="article-form">
+
+                <fieldset class="editor-section">
+
+                    <legend>Identitas — Identification</legend>
+
+                    <label for="article-title">
+                        Titre de l'article
+                    </label>
+
+                    <input id="article-title"
+                           type="text"
+                           maxlength="200"
+                           placeholder="Baudouin Ier de Constantinople"
+                           required>
+
+                    <label for="article-slug">
+                        Identifiant unique
+                    </label>
+
+                    <input id="article-slug"
+                           type="text"
+                           maxlength="200"
+                           pattern="[a-z0-9]+(-[a-z0-9]+)*"
+                           required>
+
+                    <small class="muted">
+                        Cet identifiant détermine l'adresse
+                        permanente de l'article.
+                    </small>
+
+                    <div class="editor-grid">
+
+                        <div>
+
+                            <label for="article-type">
+                                Type d'article
+                            </label>
+
+                            <select id="article-type">
+                                <option value="libre">Article libre</option>
+                                <option value="personnage">Personnage</option>
+                                <option value="fonction">Fonction</option>
+                                <option value="institution">Institution</option>
+                                <option value="objet">Objet</option>
+                                <option value="evenement">Événement</option>
+                                <option value="document">Document</option>
+                            </select>
+
+                        </div>
+
+                        <div>
+
+                            <label for="article-universe">
+                                Univers
+                            </label>
+
+                            <select id="article-universe">
+                                <option value="in-universo">In universo</option>
+                                <option value="extra-universum">Extra universum</option>
+                                <option value="memoria">Memoria</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+                <fieldset class="editor-section">
+
+                    <legend>Archivum Secretum — Confidentialité</legend>
+
+                    <label class="visibility-option publica">
+
+                        <input type="radio"
+                               name="visibility"
+                               value="publica">
+
+                        <span>
+                            <strong>PVBLICA</strong>
+                            <small>Accessible à tous les visiteurs.</small>
+                        </span>
+
+                    </label>
+
+                    <label class="visibility-option privata">
+
+                        <input type="radio"
+                               name="visibility"
+                               value="privata">
+
+                        <span>
+                            <strong>PRIVATA</strong>
+                            <small>Accessible aux lecteurs autorisés.</small>
+                        </span>
+
+                    </label>
+
+                    <label class="visibility-option secreta">
+
+                        <input type="radio"
+                               name="visibility"
+                               value="secreta"
+                               checked>
+
+                        <span>
+                            <strong>SECRETA</strong>
+                            <small>Réservé à l'administrateur.</small>
+                        </span>
+
+                    </label>
+
+                </fieldset>
+
+                <fieldset class="editor-section">
+
+                    <legend>Classificatio — Classification</legend>
+
+                    <label for="article-aliases">
+                        Alias
+                    </label>
+
+                    <input id="article-aliases"
+                           type="text"
+                           placeholder="Baudouin VI de Hainaut, Baudouin IX de Flandre">
+
+                    <label for="article-categories">
+                        Catégories
+                    </label>
+
+                    <input id="article-categories"
+                           type="text"
+                           placeholder="Personnages, Empereurs latins">
+
+                    <small class="muted">
+                        Sépare les différentes entrées
+                        par des virgules.
+                    </small>
+
+                </fieldset>
+
+                <fieldset class="editor-section">
+
+                    <legend>Textus — Contenu</legend>
+
+                    <label for="article-content">
+                        Texte encyclopédique (Markdown)
+                    </label>
+
+                    <textarea id="article-content"
+                              rows="18"
+                              placeholder="Commence ici la rédaction..."></textarea>
+
+                    <small class="muted">
+                        Les liens internes utilisent la syntaxe
+                        [[Titre de l'article]].
+                    </small>
+
+                    <p id="editor-counter"
+                       class="muted">
+                        0 mot · 0 caractère
+                    </p>
+
+                </fieldset>
+
+                <p id="editor-message"
+                   role="status"
+                   aria-live="polite"
+                   hidden>
+                </p>
+
+                <div class="editor-actions">
+
+                    <button type="submit"
+                            class="editor-button"
+                            value="draft">
+                        Enregistrer le brouillon
+                    </button>
+
+                    <button type="submit"
+                            class="editor-button primary"
+                            value="published">
+                        Publier l'article
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="scriptorium-footer">
+
+        <p>NON POTESTAS, SED AMICITIA</p>
+        <small>Nova Pagina — v0.3.0-dev</small>
+
+    </footer>
+
+</body>
+
+</html>

@@ -42,6 +42,13 @@ const Scriptorium = {
             loading.hidden = true;
             dashboard.hidden = false;
 
+            document.getElementById("create-article-button")
+                .addEventListener("click", () => {
+
+                   window.location.href = "editor.html";
+
+                });
+
             await this.loadStatistics();
 
         } catch (error) {
