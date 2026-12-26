@@ -1,0 +1,191 @@
+
+/* ==========================================
+   ATRIVM SCRIPTORII
+   v0.3.0
+   ========================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+.scriptorium-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 25px 40px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+}
+
+.scriptorium-brand {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.scriptorium-brand:hover {
+    text-decoration: none;
+}
+
+.scriptorium-brand img {
+    width: 85px;
+}
+
+.scriptorium-brand h1 {
+    margin: 5px 0;
+    letter-spacing: 4px;
+}
+
+.scriptorium-brand p {
+    margin: 0;
+    color: var(--muted);
+    font-style: italic;
+}
+
+.scriptorium-main {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 0 25px;
+    min-height: 65vh;
+}
+
+.scriptorium-welcome {
+    padding: 30px;
+    background: linear-gradient(
+        135deg,
+        var(--purple),
+        var(--panel)
+    );
+    border: 1px solid var(--border);
+    margin-bottom: 35px;
+}
+
+.scriptorium-welcome h2 {
+    margin: 10px 0;
+    font-size: 30px;
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px;
+}
+
+.stat-card strong {
+    color: var(--gold-light);
+    font-size: 35px;
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.scriptorium-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.scriptorium-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--gold-light);
+    padding: 22px;
+    min-height: 145px;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+.scriptorium-card:hover:not(:disabled) {
+    background: var(--panel-hover);
+    border-color: var(--gold);
+}
+
+.scriptorium-card:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.office-symbol {
+    font-size: 32px;
+    color: var(--gold);
+}
+
+.scriptorium-card small {
+    color: var(--muted);
+    font-style: italic;
+}
+
+#scriptorium-loading,
+#scriptorium-denied {
+    text-align: center;
+    padding: 70px 20px;
+}
+
+#scriptorium-error {
+    color: var(--missing-link);
+    border: 1px solid var(--border);
+    padding: 15px;
+}
+
+.scriptorium-footer {
+    text-align: center;
+    padding: 25px;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    color: var(--gold);
+}
+
+.scriptorium-footer small {
+    color: var(--muted);
+}
+
+@media (max-width: 900px) {
+
+    .statistics-grid,
+    .scriptorium-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .scriptorium-header {
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .scriptorium-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .scriptorium-brand img {
+        width: 55px;
+    }
+
+    .scriptorium-brand h1 {
+        font-size: 23px;
+    }
+
+    .scriptorium-main {
+        padding: 0 15px;
+    }
+
+}

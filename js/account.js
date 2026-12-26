@@ -103,8 +103,11 @@ const WikiAccount = {
                 "account-button scriptorium-button";
 
             scriptorium.textContent = "Scriptorium";
-            scriptorium.title = "En cours de développement";
-            scriptorium.disabled = true;
+            scriptorium.title = "Administration du wiki";
+
+            scriptorium.addEventListener("click", () => {
+                window.location.href = "scriptorium.html";
+           });
 
             actions.append(scriptorium);
 

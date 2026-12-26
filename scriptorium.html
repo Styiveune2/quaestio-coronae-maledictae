@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Scriptorium — Qvaestio Coronæ Maledictæ</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/wiki.css">
+    <link rel="stylesheet" href="css/account.css">
+    <link rel="stylesheet" href="css/scriptorium.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script defer src="js/config.js"></script>
+    <script defer src="js/supabase.js"></script>
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/repository.js"></script>
+    <script defer src="js/account.js"></script>
+    <script defer src="js/scriptorium.js"></script>
+
+</head>
+
+<body>
+
+    <header class="scriptorium-header">
+
+        <a href="index.html" class="scriptorium-brand">
+
+            <img src="assets/sceaux/armoiries.png"
+                 alt="Armoiries du wiki">
+
+            <div>
+                <span class="eyebrow">
+                    QVAESTIO CORONÆ MALEDICTÆ
+                </span>
+
+                <h1>SCRIPTORIVM</h1>
+
+                <p>Verba manent, memoria vivit.</p>
+            </div>
+
+        </a>
+
+        <div id="wiki-account"
+             class="wiki-account"
+             aria-live="polite">
+        </div>
+
+    </header>
+
+    <main class="scriptorium-main">
+
+        <section id="scriptorium-loading">
+            <h2>Verificatio</h2>
+            <p>Vérification des autorisations...</p>
+        </section>
+
+        <section id="scriptorium-denied" hidden>
+
+            <span class="eyebrow">ACCESSVS NEGATVS</span>
+
+            <h2>Accès réservé</h2>
+
+            <p>
+                Le Scriptorium est exclusivement réservé
+                à l'administration du wiki.
+            </p>
+
+            <a href="login.html">Se connecter</a>
+            <br>
+            <a href="index.html">Retour à l'encyclopédie</a>
+
+        </section>
+
+        <section id="scriptorium-dashboard" hidden>
+
+            <div class="scriptorium-welcome">
+
+                <span class="eyebrow">
+                    PRIMVS ADMINISTRATOR
+                </span>
+
+                <h2 id="scriptorium-greeting">
+                    Salve, Administrator
+                </h2>
+
+                <p>
+                    Bienvenue dans le Scriptorium,
+                    espace de rédaction et de conservation
+                    des archives de la Quête.
+                </p>
+
+            </div>
+
+            <h2>Statistiques des archives</h2>
+
+            <div class="statistics-grid">
+
+                <div class="stat-card">
+                    <strong id="stat-total">—</strong>
+                    <span>Articles</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong id="stat-published">—</strong>
+                    <span>Publiés</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong id="stat-drafts">—</strong>
+                    <span>Brouillons</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong id="stat-private">—</strong>
+                    <span>Non publics</span>
+                </div>
+
+            </div>
+
+            <h2>Officia Scriptorii</h2>
+
+            <div class="scriptorium-grid">
+
+                <button class="scriptorium-card" disabled>
+                    <span class="office-symbol">✎</span>
+                    <strong>Créer un article</strong>
+                    <small>Nova pagina</small>
+                </button>
+
+                <button class="scriptorium-card" disabled>
+                    <span class="office-symbol">✐</span>
+                    <strong>Modifier un article</strong>
+                    <small>Emendatio</small>
+                </button>
+
+                <button class="scriptorium-card" disabled>
+                    <span class="office-symbol">▤</span>
+                    <strong>Brouillons</strong>
+                    <small>Scripta imperfecta</small>
+                </button>
+
+                <button class="scriptorium-card" disabled>
+                    <span class="office-symbol">◷</span>
+                    <strong>Historique</strong>
+                    <small>Memoria revisionum</small>
+                </button>
+
+                <button class="scriptorium-card" disabled>
+                    <span class="office-symbol">⚿</span>
+                    <strong>Autorisations</strong>
+                    <small>Archivum secretum</small>
+                </button>
+
+                <button class="scriptorium-card" disabled>
+                    <span class="office-symbol">♙</span>
+                    <strong>Utilisateurs</strong>
+                    <small>Lectores</small>
+                </button>
+
+                <button class="scriptorium-card" disabled>
+                    <span class="office-symbol">❧</span>
+                    <strong>Catégories</strong>
+                    <small>Categoriae</small>
+                </button>
+
+                <button class="scriptorium-card" disabled>
+                    <span class="office-symbol">▣</span>
+                    <strong>Archives</strong>
+                    <small>Archivum</small>
+                </button>
+
+            </div>
+
+            <p id="scriptorium-error"
+               role="alert"
+               hidden>
+            </p>
+
+            <p class="ornament">
+                ◆ ───── ✦ ───── ◆
+            </p>
+
+            <a href="index.html">
+                ← Retour à l'encyclopédie
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="scriptorium-footer">
+
+        <p>NON POTESTAS, SED AMICITIA</p>
+
+        <small>
+            Scriptorium — v0.3.0-dev
+        </small>
+
+    </footer>
+
+</body>
+
+</html>
