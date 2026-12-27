@@ -116,6 +116,8 @@ const Scriptorium = {
         document.getElementById("stat-private")
             .textContent = statistics.private;
 
+    WikiTabularium.init(articles);
+
     }
 
 };

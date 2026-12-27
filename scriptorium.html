@@ -24,7 +24,232 @@
     <script defer src="js/auth.js"></script>
     <script defer src="js/repository.js"></script>
     <script defer src="js/account.js"></script>
+    <script defer src="js/tabularium.js"></script>
     <script defer src="js/scriptorium.js"></script>
+
+    <style>
+
+/* ==========================================
+   TABVLARIVM
+   ========================================== */
+
+#tabularium {
+    margin-top: 40px;
+}
+
+.tabularium-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.tabularium-filters {
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+
+    gap: 10px;
+
+    margin: 20px 0;
+}
+
+.tabularium-filters input,
+.tabularium-filters select {
+    box-sizing: border-box;
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 10px;
+
+    background: #19141e;
+
+    color: #ead09a;
+
+    border: 1px solid #594735;
+    border-radius: 4px;
+
+    font: inherit;
+}
+
+#tabularium-count,
+.tabularium-details {
+    font-size: 13px;
+
+    color: #b7a89c;
+}
+
+.tabularium-card {
+    display: grid;
+
+    grid-template-columns: 1fr auto;
+
+    gap: 10px;
+
+    padding: 18px;
+
+    margin-bottom: 10px;
+
+    background: #211a27;
+
+    border: 1px solid #554638;
+    border-radius: 4px;
+}
+
+.tabularium-card h3 {
+    margin: 0;
+
+    color: #ead09a;
+}
+
+.tabularium-badges {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    align-items: center;
+}
+
+.tabularium-badge {
+    padding: 4px 8px;
+
+    font-size: 11px;
+
+    background: #19141e;
+
+    border: 1px solid #594735;
+    border-radius: 3px;
+}
+
+.tabularium-badge[data-status="published"] {
+    color: #a4d5ab;
+
+    border-color: #52775b;
+}
+
+.tabularium-badge[data-status="draft"] {
+    color: #e6c27a;
+
+    border-color: #9c7945;
+}
+
+.tabularium-badge[data-status="archived"] {
+    color: #b5adb8;
+}
+
+.tabularium-badge[data-visibility="secreta"] {
+    color: #e29999;
+
+    border-color: #925454;
+}
+
+.tabularium-badge[data-visibility="privata"] {
+    color: #c6a9eb;
+
+    border-color: #70558a;
+}
+
+.tabularium-actions {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+.tabularium-button,
+.tabularium-pagination button {
+    display: inline-block;
+
+    padding: 8px 12px;
+
+    color: #ead09a;
+
+    background: #281e31;
+
+    border: 1px solid #80673e;
+    border-radius: 3px;
+
+    font: inherit;
+    font-size: 13px;
+
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+.tabularium-button:hover {
+    background: #3a2846;
+}
+
+.tabularium-archive {
+    color: #e6b38d;
+
+    border-color: #896547;
+}
+
+.tabularium-pagination {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    margin: 20px 0;
+}
+
+.tabularium-pagination button:disabled {
+    opacity: 0.35;
+
+    cursor: not-allowed;
+}
+
+#tabularium-message {
+    color: #ead09a;
+
+    padding: 10px;
+
+    border: 1px solid #80673e;
+
+    border-radius: 4px;
+}
+
+@media (max-width: 850px) {
+
+    .tabularium-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tabularium-card {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .tabularium-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .tabularium-pagination {
+        gap: 8px;
+    }
+
+}
+
+</style>
 
 </head>
 
@@ -184,6 +409,78 @@
 
             </div>
 
+            <section id="tabularium">
+
+    <div class="tabularium-header">
+
+        <h2>TABVLARIVM — Registre des articles</h2>
+
+        <a href="mediatheca.html"
+           class="tabularium-button">
+            Mediatheca
+        </a>
+
+    </div>
+
+    <div class="tabularium-filters">
+
+        <input type="search"
+               id="tabularium-search"
+               placeholder="Rechercher un article..."
+               aria-label="Rechercher un article">
+
+        <select id="tabularium-status"
+                aria-label="Statut">
+
+            <option value="">Tous les statuts</option>
+            <option value="published">Publiés</option>
+            <option value="draft">Brouillons</option>
+            <option value="archived">Archivés</option>
+
+        </select>
+
+        <select id="tabularium-visibility"
+                aria-label="Visibilité">
+
+            <option value="">Toutes les visibilités</option>
+            <option value="publica">Publica</option>
+            <option value="privata">Privata</option>
+            <option value="secreta">Secreta</option>
+
+        </select>
+
+        <select id="tabularium-category"
+                aria-label="Catégorie">
+
+            <option value="">Toutes les catégories</option>
+
+        </select>
+
+    </div>
+
+    <p id="tabularium-count"></p>
+
+    <p id="tabularium-message" hidden></p>
+
+    <div id="tabularium-list"></div>
+
+    <div class="tabularium-pagination">
+
+        <button type="button"
+                id="tabularium-previous">
+            ← Précédent
+        </button>
+
+        <span id="tabularium-page"></span>
+
+        <button type="button"
+                id="tabularium-next">
+            Suivant →
+        </button>
+
+    </div>
+
+</section>
             <p id="scriptorium-error"
                role="alert"
                hidden>
