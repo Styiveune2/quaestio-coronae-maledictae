@@ -246,6 +246,10 @@ setMode(mode) {
                this.insertMedia();
                 break;
 
+            case "gallery":
+              this.insertGallery();
+               break;
+
             case "table":
                 this.insertTable();
                 break;
@@ -467,6 +471,30 @@ setMode(mode) {
         );
 
     },
+
+insertGallery() {
+
+    const selection = this.getSelection();
+
+    const existing = WikiGalleryEditor.parse(
+        selection.text
+    );
+
+    WikiGalleryEditor.open(syntax => {
+
+        const value = existing
+            ? syntax
+            : "\n\n" + syntax + "\n\n";
+
+        this.replaceRange(
+            selection.start,
+            selection.end,
+            value
+        );
+
+    }, existing || []);
+
+},
 
 insertMedia() {
 

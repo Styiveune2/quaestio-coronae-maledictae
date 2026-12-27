@@ -93,6 +93,36 @@ const WikiVisualEditor = {
             }
 
         });
+
+this.converter.addRule("wikiGallery", {
+
+    filter: node => {
+
+        return node.nodeName === "SPAN" &&
+            node.hasAttribute("data-wiki-gallery");
+
+    },
+
+    replacement: (content, node) => {
+
+        const syntax = node.dataset.wikiGallery;
+
+        const items = WikiGalleryEditor.parse(syntax);
+
+        if (!items) {
+
+            throw new Error(
+                "Référence de galerie invalide."
+            );
+
+        }
+
+        return "\n\n" + syntax + "\n\n";
+
+    }
+
+});
+
         this.converter.addRule("wikiMedia", {
 
     filter: node => {
@@ -163,6 +193,7 @@ const WikiVisualEditor = {
                 "contenteditable",
                 "data-wiki-target",
                 "data-wiki-media",
+                "data-wiki-gallery",
                 "data-caption",
                 "data-align",
                 "data-size"
@@ -188,7 +219,7 @@ const WikiVisualEditor = {
             return false;
 
         }
-
+ 
         // Les images et le HTML brut ne sont pas
         // encore pris en charge en mode visuel.
 
@@ -236,6 +267,25 @@ if (references.length !== blocks.length) {
     );
 
     return false;
+}
+
+const galleryReferences =
+    this.textarea.value.match(/\[\[Gallery:/gi) || [];
+
+const galleryBlocks =
+    this.surface.querySelectorAll(".visual-gallery");
+
+if (galleryReferences.length !== galleryBlocks.length) {
+
+    this.surface.replaceChildren();
+
+    alert(
+        "Certaines galeries ne peuvent pas être converties. " +
+        "Utilise le mode source."
+    );
+
+    return false;
+
 }
 
 this.refreshVisualMedia();
@@ -314,6 +364,104 @@ this.refreshVisualMedia();
 
     },
 
+/* ======================================
+   PINACOTHECA — AFFICHAGE VISUEL
+   ====================================== */
+
+createVisualGallery(syntax) {
+
+    const items = WikiGalleryEditor.parse(syntax);
+
+    if (!items) return null;
+
+    const block = document.createElement("span");
+
+    block.className = "wiki-gallery visual-gallery";
+
+    block.contentEditable = "false";
+
+    block.dataset.wikiGallery = syntax;
+
+    block.title = "Double-cliquer pour modifier la galerie";
+
+    for (const item of items) {
+
+        const card = document.createElement("span");
+
+        card.className = "wiki-media gallery-item";
+
+        const label = document.createElement("span");
+
+        label.className = "wiki-media-caption";
+
+        label.textContent =
+            item.caption || "Illustration";
+
+        card.appendChild(label);
+
+        block.appendChild(card);
+
+    }
+
+    return block;
+
+},
+
+refreshVisualGalleries() {
+
+    for (const img of WikiMedia.images.keys()) {
+
+        if (!img.isConnected) {
+
+            WikiMedia.release(img);
+
+        }
+
+    }
+
+    this.surface.querySelectorAll(".visual-gallery")
+        .forEach(block => {
+
+            const items = WikiGalleryEditor.parse(
+                block.dataset.wikiGallery
+            );
+
+            if (!items) return;
+
+            const cards = block.querySelectorAll(
+                ".gallery-item"
+            );
+
+            cards.forEach((card, index) => {
+
+                if (card.querySelector("img")) return;
+
+                const item = items[index];
+
+                if (!item) return;
+
+                const img = document.createElement("img");
+
+                img.hidden = true;
+
+                card.prepend(img);
+
+                WikiMedia.mount(img, item.id)
+                    .catch(error => {
+
+                        console.warn(
+                            "Illustration inaccessible :",
+                            error
+                        );
+
+                    });
+
+            });
+
+        });
+
+},
+
 createVisualMedia(id, caption = "", alignment = "center", size = "medium") {
 
     const block = document.createElement("span");
@@ -382,7 +530,7 @@ refreshVisualMedia() {
                 );
             });
         });
-
+this.refreshVisualGalleries();
 },
 
     renderWikiLinks() {
@@ -432,7 +580,21 @@ refreshVisualMedia() {
         value => value.trim()
     );
 
-if (/^Media:/i.test(target)) {
+if (/^Gallery:/i.test(target)) {
+
+    const gallery = this.createVisualGallery(match[0]);
+
+    if (gallery) {
+
+        fragment.append(gallery);
+
+    } else {
+
+        fragment.append(match[0]);
+
+    }
+
+} else if (/^Media:/i.test(target)) {
 
     const id = target.slice(6);
 
@@ -510,6 +672,25 @@ if (expected !== actual) {
         "La conversion risque de perdre une illustration."
     );
 }   
+const expectedGalleries = [...this.surface.querySelectorAll(
+    "[data-wiki-gallery]"
+)].map(block => block.dataset.wikiGallery);
+
+const actualGalleries =
+    markdown.match(/\[\[Gallery:[^\[\]\r\n]+\]\]/gi) || [];
+
+if (
+    expectedGalleries.length !== actualGalleries.length ||
+    expectedGalleries.some(
+        (syntax, index) => syntax !== actualGalleries[index]
+    )
+) {
+
+    throw new Error(
+        "La conversion risque d'altérer une galerie."
+    );
+
+}
             this.textarea.value = markdown;
 
             this.textarea.dispatchEvent(
@@ -723,6 +904,10 @@ if (expected !== actual) {
                 this.insertMedia();
                 break;
 
+            case "gallery":
+                this.insertGallery();
+                break;
+
         }
 
     },
@@ -856,6 +1041,59 @@ if (expected !== actual) {
         this.insertHTML(link.outerHTML);
 
     },
+
+/* ======================================
+   INSERTION ET MODIFICATION DES GALERIES
+   ====================================== */
+
+insertGallery(existing = null) {
+
+    const initial = existing
+        ? WikiGalleryEditor.parse(
+            existing.dataset.wikiGallery
+        )
+        : [];
+
+    if (!initial) {
+
+        alert("Galerie invalide.");
+
+        return;
+
+    }
+
+    WikiGalleryEditor.open(syntax => {
+
+        if (!this.active) return;
+
+        const gallery =
+            this.createVisualGallery(syntax);
+
+        if (!gallery) return;
+
+        if (existing) {
+
+            if (!this.surface.contains(existing)) return;
+
+            existing.replaceWith(gallery);
+
+            this.savedRange = null;
+
+            this.markChanged();
+
+        } else {
+
+            this.insertHTML(
+                gallery.outerHTML + "<p><br></p>"
+            );
+
+        }
+
+        this.refreshVisualMedia();
+
+    }, initial);
+
+},
 
 insertMedia() {
 
@@ -1200,6 +1438,20 @@ openMediaSettings(id, title, existing = null) {
         });
 
 this.surface.addEventListener("dblclick", event => {
+
+    if (!this.active) return;
+
+    const gallery = event.target.closest(".visual-gallery");
+
+    if (gallery) {
+
+        event.preventDefault();
+
+        this.insertGallery(gallery);
+
+        return;
+
+    }
 
     const block = event.target.closest(".visual-media");
 

@@ -48,7 +48,24 @@ window.WikiLumen = {
                 </figcaption>
 
             </figure>
+<nav class="lumen-navigation" hidden>
 
+    <button type="button"
+            id="lumen-previous"
+            aria-label="Illustration précédente">
+        ←
+    </button>
+
+    <span id="lumen-counter"
+          aria-live="polite"></span>
+
+    <button type="button"
+            id="lumen-next"
+            aria-label="Illustration suivante">
+        →
+    </button>
+
+</nav>
         `;
 
         document.body.appendChild(this.dialog);
@@ -91,9 +108,43 @@ window.WikiLumen = {
                 this.close();
 
             }
+        this.updateNavigation();
 
         });
 
+        document.getElementById("lumen-previous")
+    .addEventListener("click", () => {
+
+        this.navigate(-1);
+
+    });
+
+document.getElementById("lumen-next")
+    .addEventListener("click", () => {
+
+        this.navigate(1);
+
+    });
+
+this.dialog.addEventListener("keydown", event => {
+
+    if (event.key === "ArrowLeft") {
+
+        event.preventDefault();
+
+        this.navigate(-1);
+
+    }
+
+    if (event.key === "ArrowRight") {
+
+        event.preventDefault();
+
+        this.navigate(1);
+
+    }
+
+});
         document.addEventListener("click", event => {
 
             const img = event.target.closest(
@@ -147,6 +198,12 @@ window.WikiLumen = {
             "aria-label",
             "Agrandir : " + (img.alt || "Illustration")
         );
+        
+        if (this.dialog?.open) {
+
+        this.updateNavigation();
+
+        }
 
     },
 
@@ -189,13 +246,78 @@ window.WikiLumen = {
             this.dialog.showModal();
 
         }
-
+        this.updateNavigation();
     },
 
     /* ======================================
        FERMETURE
        ====================================== */
 
+       /* ======================================
+   PINACOTHECA — NAVIGATION
+   ====================================== */
+
+getGalleryImages() {
+
+    const gallery =
+        this.source?.closest(".wiki-gallery");
+
+    if (!gallery) return [];
+
+    return [...gallery.querySelectorAll(
+        "img.lumen-enabled"
+    )].filter(img => {
+
+        return img.isConnected &&
+            !img.closest("[hidden]") &&
+            Boolean(WikiMedia.images.get(img)?.url);
+
+    });
+
+},
+
+updateNavigation() {
+
+    if (!this.dialog) return;
+
+    const navigation = this.dialog.querySelector(
+        ".lumen-navigation"
+    );
+
+    const images = this.getGalleryImages();
+
+    const index = images.indexOf(this.source);
+
+    navigation.hidden =
+        images.length < 2 || index < 0;
+
+    if (!navigation.hidden) {
+
+        document.getElementById("lumen-counter")
+            .textContent =
+                (index + 1) + " / " + images.length;
+
+    }
+
+},
+
+navigate(direction) {
+
+    const images = this.getGalleryImages();
+
+    if (images.length < 2) return;
+
+    const index = images.indexOf(this.source);
+
+    if (index < 0) return;
+
+    const next =
+        (index + direction + images.length)
+        % images.length;
+
+    this.open(images[next]);
+
+},
     close(restoreFocus = true) {
 
         if (!this.dialog) return;

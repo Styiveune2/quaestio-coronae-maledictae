@@ -70,6 +70,93 @@ const WikiMarkdown = {
                     .split("|")
                     .map(value => value.trim());
 
+/* ======================================
+   PINACOTHECA
+   Galeries d'illustrations
+   ====================================== */
+
+if (/^Gallery:/i.test(target)) {
+
+    const values = match[1]
+        .trim()
+        .slice(8)
+        .split("|")
+        .map(value => value.trim());
+
+    const validId =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+    const gallery = document.createElement("span");
+
+    gallery.className = "wiki-gallery";
+
+    gallery.setAttribute("role", "group");
+
+    gallery.setAttribute(
+        "aria-label",
+        "Galerie d'illustrations"
+    );
+
+    try {
+
+        if (
+            values.length < 4 ||
+            values.length > 40 ||
+            values.length % 2 !== 0
+        ) {
+
+            throw new Error("Galerie invalide.");
+
+        }
+
+        for (let i = 0; i < values.length; i += 2) {
+
+            const id = values[i];
+
+            const caption =
+                decodeURIComponent(values[i + 1]);
+
+            if (!validId.test(id)) {
+
+                throw new Error("Média invalide.");
+
+            }
+
+            const item = document.createElement("span");
+
+            item.className = "wiki-media gallery-item";
+
+            item.dataset.wikiMedia = id;
+
+            item.dataset.caption = caption;
+
+            item.dataset.align = "center";
+
+            item.dataset.size = "full";
+
+            item.textContent =
+                "Chargement de l'illustration...";
+
+            gallery.appendChild(item);
+
+        }
+
+        fragment.append(gallery);
+
+    } catch (error) {
+
+        fragment.append("[Galerie invalide]");
+
+        console.error("PINACOTHECA :", error);
+
+    }
+
+    lastIndex = pattern.lastIndex;
+
+    continue;
+
+}
+
 /* Illustration provenant de Mediatheca */
 
 if (/^Media:/i.test(target)) {
