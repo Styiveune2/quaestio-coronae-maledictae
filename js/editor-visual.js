@@ -93,7 +93,41 @@ const WikiVisualEditor = {
             }
 
         });
+        this.converter.addRule("wikiMedia", {
 
+    filter: node => {
+
+        return node.nodeName === "SPAN" &&
+            node.hasAttribute("data-wiki-media");
+    },
+
+    replacement: (content, node) => {
+
+        const id = node.dataset.wikiMedia;
+
+        const caption = node.dataset.caption || "";
+
+        const alignment = node.dataset.align || "center";
+
+        const size = node.dataset.size || "medium";
+
+        if (
+            !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id) ||
+            /[\[\]|\r\n]/.test(caption)
+        ) {
+
+            throw new Error(
+                "Référence d'illustration invalide."
+            );
+        }
+
+        return "\n\n[[Media:" +
+            id + "|" +
+            caption + "|" +
+            alignment + "|" +
+            size + "]]\n\n";
+    }
+});
     },
 
     /* ======================================
@@ -126,7 +160,12 @@ const WikiVisualEditor = {
                 "href",
                 "title",
                 "class",
-                "data-wiki-target"
+                "contenteditable",
+                "data-wiki-target",
+                "data-wiki-media",
+                "data-caption",
+                "data-align",
+                "data-size"
 
             ],
 
@@ -155,7 +194,6 @@ const WikiVisualEditor = {
 
         if (
             /!\[[^\]]*\]/.test(this.textarea.value) ||
-            /\[\[Media:/i.test(this.textarea.value) ||
             /<\s*\/?\s*[a-zA-Z][^>]*>/.test(
                 this.textarea.value
             )
@@ -182,6 +220,25 @@ const WikiVisualEditor = {
             this.sanitize(html);
 
         this.renderWikiLinks();
+        const references =
+    this.textarea.value.match(/\[\[Media:/gi) || [];
+
+const blocks =
+    this.surface.querySelectorAll(".visual-media");
+
+if (references.length !== blocks.length) {
+
+    this.surface.replaceChildren();
+
+    alert(
+        "Certaines illustrations ne peuvent pas être " +
+        "converties. Utilise le mode source."
+    );
+
+    return false;
+}
+
+this.refreshVisualMedia();
 
         this.active = true;
         this.changed = false;
@@ -257,6 +314,77 @@ const WikiVisualEditor = {
 
     },
 
+createVisualMedia(id, caption = "", alignment = "center", size = "medium") {
+
+    const block = document.createElement("span");
+
+    block.className = "wiki-media visual-media";
+
+    block.contentEditable = "false";
+
+    block.dataset.wikiMedia = id;
+
+    block.dataset.caption = caption;
+
+    block.dataset.align =
+        ["left", "center", "right"].includes(alignment)
+            ? alignment
+            : "center";
+
+    block.dataset.size =
+        ["small", "medium", "large", "full"].includes(size)
+            ? size
+            : "medium";
+
+    block.title = "Double-cliquer pour modifier";
+
+    const label = document.createElement("span");
+
+    label.className = "wiki-media-caption";
+
+    label.textContent = caption || "Illustration";
+
+    block.appendChild(label);
+
+    return block;
+
+},
+
+refreshVisualMedia() {
+
+    for (const img of WikiMedia.images.keys()) {
+
+        if (!img.isConnected) {
+
+            WikiMedia.release(img);
+        }
+    }
+
+    this.surface.querySelectorAll(".visual-media")
+        .forEach(block => {
+
+            if (block.querySelector("img")) return;
+
+            const img = document.createElement("img");
+
+            img.hidden = true;
+
+            block.prepend(img);
+
+            WikiMedia.mount(
+                img,
+                block.dataset.wikiMedia
+            ).catch(error => {
+
+                console.warn(
+                    "Illustration inaccessible :",
+                    error
+                );
+            });
+        });
+
+},
+
     renderWikiLinks() {
 
         const walker = document.createTreeWalker(
@@ -299,14 +427,40 @@ const WikiVisualEditor = {
                     source.slice(lastIndex, match.index)
                 );
 
-                const [target, label] =
-                    match[1].split("|").map(
-                        value => value.trim()
-                    );
+                const [target, label, alignment, size] =
+    match[1].split("|").map(
+        value => value.trim()
+    );
 
-                fragment.append(
-                    this.createWikiLink(target, label)
-                );
+if (/^Media:/i.test(target)) {
+
+    const id = target.slice(6);
+
+    const valid =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+
+    if (valid) {
+
+        fragment.append(
+            this.createVisualMedia(
+                id,
+                label || "",
+                alignment,
+                size
+            )
+        );
+
+    } else {
+
+        fragment.append(match[0]);
+    }
+
+} else {
+
+    fragment.append(
+        this.createWikiLink(target, label)
+    );
+}
 
                 lastIndex = pattern.lastIndex;
 
@@ -344,6 +498,18 @@ const WikiVisualEditor = {
             const markdown =
                 this.converter.turndown(cleanHTML);
 
+            const expected =
+    this.surface.querySelectorAll("[data-wiki-media]").length;
+
+const actual =
+    (markdown.match(/\[\[Media:/gi) || []).length;
+
+if (expected !== actual) {
+
+    throw new Error(
+        "La conversion risque de perdre une illustration."
+    );
+}   
             this.textarea.value = markdown;
 
             this.textarea.dispatchEvent(
@@ -552,6 +718,10 @@ const WikiVisualEditor = {
             case "table":
                 this.insertTable();
                 break;
+            
+            case "media":
+                this.insertMedia();
+                break;
 
         }
 
@@ -686,6 +856,193 @@ const WikiVisualEditor = {
         this.insertHTML(link.outerHTML);
 
     },
+
+insertMedia() {
+
+    WikiMediaPicker.open((value, media) => {
+
+        if (!this.active) return;
+
+        this.openMediaSettings(
+            value.slice(6),
+            media.title
+        );
+    });
+
+},
+
+openMediaSettings(id, title, existing = null) {
+
+    const dialog = document.createElement("dialog");
+
+    dialog.className = "media-layout-dialog";
+
+    dialog.innerHTML = `
+        <h2>DISPOSITIO</h2>
+
+        <img class="layout-preview" hidden>
+
+        <form>
+
+            <label>Légende</label>
+
+            <input id="visual-media-caption"
+                   type="text">
+
+            <label>Alignement</label>
+
+            <select id="visual-media-align">
+                <option value="left">Gauche</option>
+                <option value="center">Centre</option>
+                <option value="right">Droite</option>
+            </select>
+
+            <label>Dimensions</label>
+
+            <select id="visual-media-size">
+                <option value="small">Miniature</option>
+                <option value="medium">Moyenne</option>
+                <option value="large">Grande</option>
+                <option value="full">Pleine largeur</option>
+            </select>
+
+            <button type="button" id="visual-media-replace">
+                Changer l'image
+            </button>
+
+            <button type="submit">
+                VALIDER
+            </button>
+
+            <button type="button"
+                    id="visual-media-remove"
+                    hidden>
+                Retirer l'illustration
+            </button>
+
+            <button type="button"
+                    id="visual-media-cancel">
+                Annuler
+            </button>
+
+        </form>
+    `;
+
+    document.body.appendChild(dialog);
+
+    const preview =
+        dialog.querySelector(".layout-preview");
+
+    const caption =
+        dialog.querySelector("#visual-media-caption");
+
+    const alignment =
+        dialog.querySelector("#visual-media-align");
+
+    const size =
+        dialog.querySelector("#visual-media-size");
+
+    const remove =
+        dialog.querySelector("#visual-media-remove");
+
+    caption.value =
+        existing?.dataset.caption ?? title;
+
+    alignment.value =
+        existing?.dataset.align || "center";
+
+    size.value =
+        existing?.dataset.size || "medium";
+
+    remove.hidden = !existing;
+
+    dialog.showModal();
+
+    WikiMedia.mount(preview, id)
+        .catch(console.error);
+
+    dialog.querySelector("#visual-media-replace")
+        .onclick = () => {
+
+            WikiMediaPicker.open((value, media) => {
+
+                if (!dialog.open) return;
+
+                id = value.slice(6);
+
+                WikiMedia.mount(preview, id)
+                    .catch(console.error);
+            });
+        };
+
+    dialog.querySelector("#visual-media-cancel")
+        .onclick = () => {
+
+            dialog.close();
+        };
+
+    remove.onclick = () => {
+
+        if (!existing?.isConnected) return;
+
+        existing.querySelectorAll("img")
+            .forEach(img => WikiMedia.release(img));
+
+        existing.remove();
+
+        dialog.close();
+
+        this.markChanged();
+    };
+
+    dialog.addEventListener("close", () => {
+
+        WikiMedia.release(preview);
+
+        dialog.remove();
+    });
+
+    dialog.querySelector("form")
+        .addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            if (!this.active) return;
+
+            const safeCaption = caption.value
+                .replace(/[\[\]|]/g, "")
+                .replace(/\s+/g, " ")
+                .trim();
+
+            const block = this.createVisualMedia(
+                id,
+                safeCaption,
+                alignment.value,
+                size.value
+            );
+
+            dialog.close();
+
+            if (existing?.isConnected) {
+
+                existing.querySelectorAll("img")
+                    .forEach(img => WikiMedia.release(img));
+
+                existing.replaceWith(block);
+
+                this.markChanged();
+
+            } else if (!existing) {
+
+                this.insertHTML(
+                    block.outerHTML + "<p><br></p>"
+                );
+            }
+
+            this.refreshVisualMedia();
+        });
+
+},
 
     /* ======================================
        INSERTION DE TABLEAUX
@@ -841,6 +1198,25 @@ const WikiVisualEditor = {
             }
 
         });
+
+this.surface.addEventListener("dblclick", event => {
+
+    const block = event.target.closest(".visual-media");
+
+    if (!block || !this.active) return;
+
+    event.preventDefault();
+
+    this.openMediaSettings(
+
+        block.dataset.wikiMedia,
+
+        block.dataset.caption || "",
+
+        block
+
+    );
+});
 
         this.surface.addEventListener("keydown", event => {
 

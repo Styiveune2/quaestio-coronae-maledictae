@@ -745,3 +745,172 @@
 .category-card small {
     color: var(--muted);
 }
+/* ==========================================
+   LVMEN
+   Visionneuse encyclopédique
+   ========================================== */
+
+img.lumen-enabled {
+    cursor: zoom-in;
+    transition: filter 0.2s ease;
+}
+
+img.lumen-enabled:hover {
+    filter: brightness(1.12);
+}
+
+img.lumen-enabled:focus-visible {
+    outline: 2px solid #c9a45c;
+    outline-offset: 4px;
+}
+
+/* Fenêtre principale */
+
+#lumen-dialog {
+    box-sizing: border-box;
+
+    width: max-content;
+    max-width: 94vw;
+    max-height: 94vh;
+
+    margin: auto;
+    padding: 18px;
+
+    color: #ead09a;
+    background: #19141e;
+
+    border: 1px solid #80673e;
+    border-radius: 6px;
+
+    box-shadow: 0 0 70px #000000a0;
+
+    overflow: auto;
+}
+
+#lumen-dialog::backdrop {
+    background: rgba(8, 6, 12, 0.92);
+    backdrop-filter: blur(5px);
+}
+
+#lumen-dialog[open] {
+    animation: lumen-reveal 0.25s ease both;
+}
+
+/* En-tête */
+
+.lumen-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+    margin-bottom: 15px;
+}
+
+.lumen-title {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #c9a45c;
+}
+
+#lumen-close {
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    font-size: 26px;
+    line-height: 1;
+
+    color: #ead09a;
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 3px;
+
+    cursor: pointer;
+}
+
+#lumen-close:hover {
+    background: #302039;
+    border-color: #80673e;
+}
+
+/* Illustration */
+
+.lumen-figure {
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#lumen-image {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 76vh;
+
+    object-fit: contain;
+}
+
+#lumen-caption {
+    max-width: 700px;
+
+    padding: 16px 8px 4px;
+
+    font-size: 15px;
+    font-style: italic;
+    text-align: center;
+
+    color: #d3c4b1;
+}
+
+/* Animation */
+
+@keyframes lumen-reveal {
+
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    #lumen-dialog {
+        padding: 10px;
+        max-width: 96vw;
+    }
+
+    #lumen-image {
+        max-height: 70vh;
+    }
+
+    .lumen-title {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    #lumen-caption {
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #lumen-dialog[open] {
+        animation: none;
+    }
+}

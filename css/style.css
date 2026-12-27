@@ -326,3 +326,23 @@ input, button {
 
     cursor: pointer;
 }
+/* Illustrations dans l'éditeur visuel */
+
+#editor-visual .visual-media {
+    cursor: pointer;
+    outline: 1px solid transparent;
+}
+
+#editor-visual .visual-media:hover {
+    outline: 1px solid #c9a45c;
+    outline-offset: 3px;
+}
+
+.media-layout-dialog [hidden] {
+    display: none !important;
+}
+
+#visual-media-remove {
+    color: #d98b91;
+    border-color: #d98b91;
+}

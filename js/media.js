@@ -72,6 +72,8 @@ window.WikiMedia = {
 
             img.hidden = false;
 
+            window.WikiLumen?.prepare(img);
+
             return media;
 
         } catch (error) {
@@ -87,6 +89,7 @@ window.WikiMedia = {
 
     release(img) {
 
+        window.WikiLumen?.sourceReleased(img);
         const entry = this.images.get(img);
 
         if (entry?.url) {
