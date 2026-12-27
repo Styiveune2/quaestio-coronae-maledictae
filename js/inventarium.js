@@ -275,13 +275,28 @@ permissions.addEventListener("click", () => {
     WikiMediaAccess.open(media);
 });
 
+const remove = document.createElement("button");
+
+remove.type = "button";
+
+remove.className = "media-delete";
+
+remove.textContent = "Supprimer";
+
+remove.addEventListener("click", () => {
+
+    WikiSuppressio.open(media);
+
+});
+
 details.append(
     title,
     badge,
     description,
     edit,
     permissions,
-    copy
+    copy,
+    remove
 );
 
         card.append(thumbnail, details);

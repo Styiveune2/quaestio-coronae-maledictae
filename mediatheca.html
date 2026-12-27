@@ -323,6 +323,146 @@
 
     </style>
 
+
+<style>
+
+/* ==========================================
+   SVPPRESSIO
+   ========================================== */
+
+.media-delete {
+    color: #e29999 !important;
+
+    background: #351e28 !important;
+
+    border: 1px solid #925454 !important;
+
+    cursor: pointer;
+}
+
+.media-delete:hover {
+    background: #562832 !important;
+}
+
+.suppressio-dialog {
+    box-sizing: border-box;
+
+    width: 520px;
+    max-width: 94vw;
+    max-height: 90vh;
+
+    padding: 25px;
+
+    color: #e0d4c9;
+
+    background: #211820;
+
+    border: 1px solid #925454;
+    border-radius: 6px;
+
+    overflow: auto;
+}
+
+.suppressio-dialog::backdrop {
+    background: #08060cdb;
+
+    backdrop-filter: blur(4px);
+}
+
+.suppressio-dialog h2 {
+    color: #e29999;
+
+    letter-spacing: 3px;
+
+    margin-top: 0;
+}
+
+.suppressio-dialog h3 {
+    color: #ead09a;
+}
+
+.suppressio-dialog li {
+    margin: 8px 0;
+}
+
+.suppressio-dialog a {
+    color: #c9a45c;
+}
+
+.suppressio-warning {
+    color: #e29999 !important;
+}
+
+#suppressio-confirmation {
+    padding: 15px;
+
+    background: #351e28;
+
+    border: 1px solid #925454;
+    border-radius: 4px;
+}
+
+#suppressio-confirmation[hidden] {
+    display: none;
+}
+
+#suppressio-input {
+    box-sizing: border-box;
+
+    width: 100%;
+
+    background: #141017;
+
+    color: #ead09a;
+
+    border: 1px solid #925454;
+
+    padding: 10px;
+
+    margin-top: 10px;
+}
+
+.suppressio-actions {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.suppressio-actions button {
+    padding: 10px 15px;
+
+    border-radius: 3px;
+
+    cursor: pointer;
+}
+
+#suppressio-delete {
+    color: #f0c2c2;
+
+    background: #632c36;
+
+    border: 1px solid #b76161;
+}
+
+#suppressio-cancel {
+    color: #ead09a;
+
+    background: #201820;
+
+    border: 1px solid #80673e;
+}
+
+.suppressio-actions button:disabled {
+    opacity: 0.35;
+
+    cursor: not-allowed;
+}
+
+</style>
 </head>
 
 <body>
@@ -522,10 +662,11 @@
 
     <script defer src="js/config.js"></script>
     <script defer src="js/supabase.js"></script>
-    <script src="js/media.js"></script>
-    <script src="js/media-picker.js"></script>
-    <script src="js/inventarium.js"></script>
-    <script src="js/mediatheca.js"></script>
+    <script defer src="js/media.js"></script>
+    <script defer src="js/media-picker.js"></script>
+    <script defer src="js/suppressio.js"></script>
+    <script defer src="js/inventarium.js"></script>
+    <script defer src="js/mediatheca.js"></script>
 
 </body>
 
