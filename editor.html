@@ -25,10 +25,12 @@
 
     <script defer src="js/config.js"></script>
     <script defer src="js/supabase.js"></script>
+    <script src="js/media.js"></script>
+    <script src="js/media-picker.js"></script>
     <script defer src="js/auth.js"></script>
     <script defer src="js/account.js"></script>
     <script defer src="js/repository.js"></script>
-    <script defer src="js/editor.js"></script>
+    <script src="js/editor.js?v=editio2"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 
     <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
@@ -43,6 +45,143 @@
     <script defer src="js/editor-visual.js"></script>
     <script defer src="js/infobox.js"></script>
     <script defer src="js/editor-infobox.js"></script>
+
+    <style>
+
+/* Sélecteur de médias */
+
+#wiki-media-picker {
+    width: min(850px, 94vw);
+    max-height: 85vh;
+
+    overflow-y: auto;
+
+    background: #1d1723;
+    color: #e4d9c6;
+
+    border: 1px solid #c9a45c;
+    border-radius: 5px;
+
+    padding: 25px;
+
+    font-family: Georgia, serif;
+}
+
+#wiki-media-picker::backdrop {
+    background: #000000bb;
+}
+
+#wiki-media-picker h2 {
+    color: #ead09a;
+    letter-spacing: 3px;
+}
+
+#picker-search {
+    width: 100%;
+
+    background: #141116;
+    color: #ead09a;
+
+    border: 1px solid #51443b;
+    padding: 12px;
+}
+
+#picker-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(150px, 1fr));
+
+    gap: 15px;
+}
+
+.picker-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+    padding: 10px;
+
+    min-width: 0;
+
+    background: #30203d;
+    color: #ead09a;
+
+    border: 1px solid #51443b;
+
+    cursor: pointer;
+}
+
+.picker-card:hover {
+    border-color: #c9a45c;
+}
+
+.picker-card:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.picker-card img {
+    width: 100%;
+    height: 130px;
+
+    object-fit: contain;
+}
+
+.picker-card img[hidden] {
+    display: none;
+}
+
+.picker-card strong {
+    overflow-wrap: anywhere;
+}
+
+.picker-visibility {
+    font-size: 10px;
+    color: #c9a45c;
+    letter-spacing: 1px;
+}
+
+.picker-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+/* Illustration de l'infobox */
+
+.infobox-image-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+#infobox-image-preview {
+    display: block;
+
+    max-width: 100%;
+    max-height: 230px;
+
+    object-fit: contain;
+
+    margin: 15px auto;
+
+    border: 1px solid #51443b;
+}
+
+#infobox-image-preview[hidden] {
+    display: none;
+}
+
+#infobox-image-status {
+    color: #c9a45c;
+    font-size: 13px;
+}
+
+</style>
 
 </head>
 
@@ -121,11 +260,6 @@
                            maxlength="200"
                            pattern="[a-z0-9]+(-[a-z0-9]+)*"
                            required>
-
-                    <small class="muted">
-                        Cet identifiant détermine l'adresse
-                        permanente de l'article.
-                    </small>
 
                     <div class="editor-grid">
 
@@ -304,6 +438,31 @@
 
                 </div>
 
+<label for="infobox-image">
+    Illustration
+</label>
+
+<input type="text"
+       id="infobox-image"
+       placeholder="URL externe ou média sélectionné">
+
+<div class="infobox-image-actions">
+
+    <button type="button" id="infobox-pick-image">
+        Choisir dans Mediatheca
+    </button>
+
+    <button type="button" id="infobox-remove-image">
+        Retirer
+    </button>
+
+</div>
+
+<img id="infobox-image-preview"
+     alt="Prévisualisation de l'illustration"
+     hidden>
+
+<p id="infobox-image-status" role="status"></p>
                 <label for="infobox-caption">
                     Légende de l'illustration
                 </label>

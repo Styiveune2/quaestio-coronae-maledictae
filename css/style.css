@@ -114,3 +114,21 @@ input, button {
     background: var(--purple);
     color: var(--gold-light);
 }
+.article-edit-link:not([hidden]) {
+    display: inline-block;
+
+    padding: 8px 14px;
+    margin: 12px 0;
+
+    background: #30203d;
+    color: #ead09a;
+
+    border: 1px solid #c9a45c;
+    border-radius: 3px;
+
+    text-decoration: none;
+}
+
+.article-edit-link:hover {
+    background: #463052;
+}

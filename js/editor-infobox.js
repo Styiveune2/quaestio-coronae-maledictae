@@ -221,6 +221,9 @@ const WikiInfoboxEditor = {
         this.field("infobox-title").value = "";
         this.field("infobox-subtitle").value = "";
         this.field("infobox-caption").value = "";
+        this.field("infobox-image").value = "";
+
+        WikiMediaPicker.refreshInfobox();
 
         if (type === "libre") {
 
@@ -673,7 +676,9 @@ const WikiInfoboxEditor = {
                 this.field("infobox-subtitle")
                     .value.trim(),
 
-            image: null,
+            image:
+                 this.field("infobox-image")
+                     .value.trim() || null,
 
             caption:
                 this.field("infobox-caption")
@@ -749,6 +754,11 @@ const WikiInfoboxEditor = {
 
         this.field("infobox-caption").value =
             data.caption || "";
+
+        this.field("infobox-image").value =
+            data.image || "";
+
+        WikiMediaPicker.refreshInfobox();
 
         this.field("infobox-dynamic-fields")
             .querySelectorAll("[data-infobox-field]")

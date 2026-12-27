@@ -81,8 +81,30 @@ const WikiInfobox = {
 
                 const image = document.createElement("img");
 
-                image.src = data.image;
                 image.alt = data.title || article.title;
+
+if (
+    typeof data.image === "string" &&
+    data.image.startsWith("media:")
+) {
+
+    const mediaId = data.image.slice(6);
+
+    image.hidden = true;
+
+    WikiMedia.mount(image, mediaId).catch(error => {
+
+        console.warn("Illustration inaccessible :", error.message);
+
+        image.hidden = true;
+
+        figure.hidden = true;
+    });
+
+} else {
+
+    image.src = data.image;
+}
 
                 figure.append(image);
 
