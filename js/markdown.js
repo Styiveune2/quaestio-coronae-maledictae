@@ -66,9 +66,53 @@ const WikiMarkdown = {
                     source.slice(lastIndex, match.index)
                 );
 
-                const [target, label] = match[1]
+                const [target, label, alignment, size] = match[1]
                     .split("|")
                     .map(value => value.trim());
+
+/* Illustration provenant de Mediatheca */
+
+if (/^Media:/i.test(target)) {
+
+    const id = target.slice(6).trim();
+
+    const validId =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+    if (validId.test(id)) {
+
+        const media = document.createElement("span");
+
+        media.className = "wiki-media";
+
+        media.dataset.wikiMedia = id;
+
+        media.dataset.caption = label || "";
+
+        media.dataset.align =
+            ["left", "center", "right"].includes(alignment)
+                 ? alignment
+                 : "center";
+
+        media.dataset.size =
+            ["small", "medium", "large", "full"].includes(size)
+                 ? size
+                 : "medium";
+
+        media.textContent =
+            "Chargement de l'illustration...";
+
+        fragment.append(media);
+
+    } else {
+
+        fragment.append("[Illustration invalide]");
+    }
+
+    lastIndex = pattern.lastIndex;
+
+    continue;
+}
 
                 const article = this.findArticle(
                     target,

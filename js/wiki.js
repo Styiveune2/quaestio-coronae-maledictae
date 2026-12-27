@@ -76,6 +76,10 @@ const Wiki = {
                 this.articles
             );
 
+        WikiMedia.hydrate(
+             document.getElementById("article-body")
+        );
+
         this.renderNotice(article);
 
          await WikiInfobox.render(

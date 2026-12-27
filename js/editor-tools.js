@@ -242,6 +242,10 @@ setMode(mode) {
                 this.insertExternalLink();
                 break;
 
+            case "media":
+               this.insertMedia();
+                break;
+
             case "table":
                 this.insertTable();
                 break;
@@ -464,6 +468,151 @@ setMode(mode) {
 
     },
 
+insertMedia() {
+
+    WikiMediaPicker.open((value, media) => {
+
+        const id = value.slice(6);
+
+        const dialog = document.createElement("dialog");
+
+        dialog.className = "media-layout-dialog";
+
+        dialog.innerHTML = `
+            <h2>DISPOSITIO</h2>
+
+            <img class="layout-preview" hidden>
+
+            <form>
+
+                <label for="layout-caption">
+                    Légende
+                </label>
+
+                <input type="text"
+                       id="layout-caption">
+
+                <label for="layout-align">
+                    Alignement
+                </label>
+
+                <select id="layout-align">
+
+                    <option value="left">
+                        À gauche
+                    </option>
+
+                    <option value="center" selected>
+                        Au centre
+                    </option>
+
+                    <option value="right">
+                        À droite
+                    </option>
+
+                </select>
+
+                <label for="layout-size">
+                    Dimensions
+                </label>
+
+                <select id="layout-size">
+
+                    <option value="small">
+                        Miniature — 180 px
+                    </option>
+
+                    <option value="medium" selected>
+                        Moyenne — 320 px
+                    </option>
+
+                    <option value="large">
+                        Grande — 500 px
+                    </option>
+
+                    <option value="full">
+                        Pleine largeur
+                    </option>
+
+                </select>
+
+                <button type="submit">
+                    INSÉRER L'ILLUSTRATION
+                </button>
+
+                <button type="button"
+                        id="layout-cancel">
+                    Annuler
+                </button>
+
+            </form>
+        `;
+
+        document.body.appendChild(dialog);
+
+        const preview = dialog.querySelector(
+            ".layout-preview"
+        );
+
+        const caption = dialog.querySelector(
+            "#layout-caption"
+        );
+
+        const alignment = dialog.querySelector(
+            "#layout-align"
+        );
+
+        const size = dialog.querySelector(
+            "#layout-size"
+        );
+
+        caption.value = media.title;
+
+        dialog.showModal();
+
+        WikiMedia.mount(preview, id)
+            .catch(console.error);
+
+        dialog.querySelector("#layout-cancel")
+            .onclick = () => {
+
+                dialog.close();
+            };
+
+        dialog.addEventListener("close", () => {
+
+            WikiMedia.release(preview);
+
+            dialog.remove();
+        });
+
+        dialog.querySelector("form")
+            .addEventListener("submit", event => {
+
+                event.preventDefault();
+
+                const safeCaption = caption.value
+                    .replace(/[\[\]|]/g, "")
+                    .replace(/\s+/g, " ")
+                    .trim();
+
+                const syntax =
+                    "[[Media:" +
+                    id + "|" +
+                    safeCaption + "|" +
+                    alignment.value + "|" +
+                    size.value +
+                    "]]";
+
+                dialog.close();
+
+                this.insert(
+                    "\n\n" + syntax + "\n\n"
+                );
+            });
+    });
+},
+
     insertExternalLink() {
 
         const selection = this.getSelection();
@@ -667,6 +816,7 @@ setMode(mode) {
 
                 });
 
+            WikiMedia.hydrate(this.preview);
             this.preview.querySelectorAll("a")
                 .forEach(link => {
 

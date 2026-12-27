@@ -155,6 +155,7 @@ const WikiVisualEditor = {
 
         if (
             /!\[[^\]]*\]/.test(this.textarea.value) ||
+            /\[\[Media:/i.test(this.textarea.value) ||
             /<\s*\/?\s*[a-zA-Z][^>]*>/.test(
                 this.textarea.value
             )

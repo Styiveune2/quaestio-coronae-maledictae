@@ -126,3 +126,67 @@ window.addEventListener("pagehide", () => {
 
     WikiMedia.clear();
 });
+/* ==================================
+   ILLUSTRATIONS DANS LES ARTICLES
+   ================================== */
+
+WikiMedia.hydrate = function (root = document) {
+
+    /* Libérer les images retirées de la page */
+
+    for (const img of this.images.keys()) {
+
+        if (!img.isConnected) {
+
+            this.release(img);
+        }
+    }
+
+    root.querySelectorAll("[data-wiki-media]")
+        .forEach(async container => {
+
+            if (container.dataset.loaded === "true") {
+                return;
+            }
+
+            container.dataset.loaded = "true";
+
+            const id = container.dataset.wikiMedia;
+
+            const captionText =
+                container.dataset.caption || "";
+
+            const img = document.createElement("img");
+
+            img.hidden = true;
+
+            const caption = document.createElement("span");
+
+            caption.className = "wiki-media-caption";
+
+            container.replaceChildren(img);
+
+            try {
+
+                const media = await this.mount(img, id);
+
+                if (!media || !container.isConnected) {
+
+                    this.release(img);
+
+                    return;
+                }
+
+                caption.textContent = captionText;
+
+                if (captionText) {
+
+                    container.appendChild(caption);
+                }
+
+            } catch (error) {
+
+                container.hidden = true;
+            }
+        });
+};
