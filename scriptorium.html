@@ -26,6 +26,7 @@
     <script defer src="js/account.js"></script>
     <script defer src="js/civitas.js"></script>
     <script defer src="js/tabularium.js"></script>
+    <script defer src="js/officia.js"></script>
     <script defer src="js/scriptorium.js"></script>
 
     <style>
@@ -401,6 +402,113 @@
 
 </style>
 
+<style>
+
+/* ==========================================
+   MEMORIA REVISIONVM
+   ========================================== */
+
+.memoria-dialog {
+    box-sizing: border-box;
+
+    width: 850px;
+
+    max-width: 94vw;
+    max-height: 90vh;
+
+    overflow: auto;
+
+    padding: 25px;
+
+    color: #e0d4c9;
+
+    background: #19141e;
+
+    border: 1px solid #80673e;
+    border-radius: 6px;
+}
+
+.memoria-dialog::backdrop {
+    background: #08060cdd;
+
+    backdrop-filter: blur(4px);
+}
+
+.memoria-dialog h2 {
+    color: #c9a45c;
+
+    letter-spacing: 3px;
+
+    margin-top: 0;
+}
+
+#memoria-filter {
+    width: 100%;
+
+    background: #211a27;
+
+    color: #ead09a;
+
+    border: 1px solid #594735;
+
+    padding: 12px;
+}
+
+.memoria-card {
+    padding: 15px;
+
+    margin: 10px 0;
+
+    background: #211a27;
+
+    border: 1px solid #554638;
+    border-radius: 4px;
+}
+
+.memoria-card h3 {
+    color: #ead09a;
+
+    margin: 0 0 8px;
+}
+
+.memoria-card p {
+    color: #b7a89c;
+
+    font-size: 13px;
+}
+
+#memoria-detail {
+    border-top: 1px solid #80673e;
+
+    padding-top: 20px;
+
+    margin-top: 25px;
+
+    margin-bottom: 20px;
+}
+
+#memoria-detail pre {
+    box-sizing: border-box;
+
+    max-width: 100%;
+
+    padding: 15px;
+
+    color: #e0d4c9;
+
+    background: #100d13;
+
+    border: 1px solid #554638;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+
+    font-size: 13px;
+}
+
+</style>
+
 </head>
 
 <body>
@@ -505,59 +613,97 @@
 
             <div class="scriptorium-grid">
 
-                <button class="scriptorium-card"
-                        type="button"
-                        id="create-article-button">
+    <button class="scriptorium-card"
+            type="button"
+            id="create-article-button">
 
-                 <span class="office-symbol">✎</span>
-                 <strong>Créer un article</strong>
-                 <small>Nova pagina</small>
+        <span class="office-symbol">✎</span>
+        <strong>Créer un article</strong>
+        <small>Nova pagina</small>
 
-                </button>
+    </button>
 
-                <button class="scriptorium-card" disabled>
-                    <span class="office-symbol">✐</span>
-                    <strong>Modifier un article</strong>
-                    <small>Emendatio</small>
-                </button>
+    <button class="scriptorium-card"
+            type="button"
+            id="office-edit">
 
-                <button class="scriptorium-card" disabled>
-                    <span class="office-symbol">▤</span>
-                    <strong>Brouillons</strong>
-                    <small>Scripta imperfecta</small>
-                </button>
+        <span class="office-symbol">✐</span>
+        <strong>Modifier un article</strong>
+        <small>Emendatio</small>
 
-                <button class="scriptorium-card" disabled>
-                    <span class="office-symbol">◷</span>
-                    <strong>Historique</strong>
-                    <small>Memoria revisionum</small>
-                </button>
+    </button>
 
-                <button class="scriptorium-card" disabled>
-                    <span class="office-symbol">⚿</span>
-                    <strong>Autorisations</strong>
-                    <small>Archivum secretum</small>
-                </button>
+    <button class="scriptorium-card"
+            type="button"
+            id="office-drafts">
 
-                <button class="scriptorium-card" disabled>
-                    <span class="office-symbol">♙</span>
-                    <strong>Utilisateurs</strong>
-                    <small>Lectores</small>
-                </button>
+        <span class="office-symbol">▤</span>
+        <strong>Brouillons</strong>
+        <small>Scripta imperfecta</small>
 
-                <button class="scriptorium-card" disabled>
-                    <span class="office-symbol">❧</span>
-                    <strong>Catégories</strong>
-                    <small>Categoriae</small>
-                </button>
+    </button>
 
-                <button class="scriptorium-card" disabled>
-                    <span class="office-symbol">▣</span>
-                    <strong>Archives</strong>
-                    <small>Archivum</small>
-                </button>
+    <button class="scriptorium-card"
+            type="button"
+            id="office-history">
 
-            </div>
+        <span class="office-symbol">◷</span>
+        <strong>Historique</strong>
+        <small>Memoria revisionum</small>
+
+    </button>
+
+    <button class="scriptorium-card"
+            type="button"
+            id="office-permissions">
+
+        <span class="office-symbol">⚿</span>
+        <strong>Autorisations</strong>
+        <small>Archivum secretum</small>
+
+    </button>
+
+    <button class="scriptorium-card"
+            type="button"
+            id="office-users">
+
+        <span class="office-symbol">♙</span>
+        <strong>Utilisateurs</strong>
+        <small>Civitas</small>
+
+    </button>
+
+    <button class="scriptorium-card"
+            type="button"
+            id="office-categories">
+
+        <span class="office-symbol">❧</span>
+        <strong>Catégories</strong>
+        <small>Categoriae</small>
+
+    </button>
+
+    <button class="scriptorium-card"
+            type="button"
+            id="office-archives">
+
+        <span class="office-symbol">▣</span>
+        <strong>Archives</strong>
+        <small>Archivum</small>
+
+    </button>
+
+    <button class="scriptorium-card"
+            type="button"
+            id="office-media">
+
+        <span class="office-symbol">▧</span>
+        <strong>Mediatheca</strong>
+        <small>Imagines et documenta</small>
+
+    </button>
+
+</div>
 
             <section id="civitas">
 

@@ -51,6 +51,7 @@ const Scriptorium = {
 
             await this.loadStatistics();
             await WikiCivitas.init();
+            WikiOfficia.init();
 
         } catch (error) {
 
