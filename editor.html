@@ -1,0 +1,919 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Nova Pagina — Scriptorium</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/account.css">
+    <link rel="stylesheet" href="css/scriptorium.css">
+    <link rel="stylesheet" href="css/editor.css">
+    <link rel="stylesheet" href="css/wiki.css">
+    <link rel="stylesheet" href="css/editor-tools.css">
+    <link rel="stylesheet" href="css/editor-visual.css">
+    <link rel="stylesheet" href="css/editor-infobox.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script defer src="js/config.js"></script>
+    <script defer src="js/supabase.js"></script>
+    <script defer src="js/media.js?v=4"></script>
+    <script defer src="js/media-picker.js"></script>
+    <script defer src="js/editor-gallery.js"></script>
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/account.js"></script>
+    <script defer src="js/repository.js"></script>
+    <script defer src="js/editor.js?v=editio2"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+    <script defer src="js/markdown.js"></script>
+
+    <script defer src="js/editor-tools.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/turndown@7.2.0/dist/turndown.js"></script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/turndown-plugin-gfm@1.0.2/dist/turndown-plugin-gfm.js"></script>
+
+    <script defer src="js/editor-visual.js"></script>
+    <script defer src="js/infobox.js"></script>
+    <script defer src="js/editor-infobox.js"></script>
+
+    <style>
+
+/* Sélecteur de médias */
+
+#wiki-media-picker {
+    width: min(850px, 94vw);
+    max-height: 85vh;
+
+    overflow-y: auto;
+
+    background: #1d1723;
+    color: #e4d9c6;
+
+    border: 1px solid #c9a45c;
+    border-radius: 5px;
+
+    padding: 25px;
+
+    font-family: Georgia, serif;
+}
+
+#wiki-media-picker::backdrop {
+    background: #000000bb;
+}
+
+#wiki-media-picker h2 {
+    color: #ead09a;
+    letter-spacing: 3px;
+}
+
+#picker-search {
+    width: 100%;
+
+    background: #141116;
+    color: #ead09a;
+
+    border: 1px solid #51443b;
+    padding: 12px;
+}
+
+#picker-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(150px, 1fr));
+
+    gap: 15px;
+}
+
+.picker-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+    padding: 10px;
+
+    min-width: 0;
+
+    background: #30203d;
+    color: #ead09a;
+
+    border: 1px solid #51443b;
+
+    cursor: pointer;
+}
+
+.picker-card:hover {
+    border-color: #c9a45c;
+}
+
+.picker-card:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.picker-card img {
+    width: 100%;
+    height: 130px;
+
+    object-fit: contain;
+}
+
+.picker-card img[hidden] {
+    display: none;
+}
+
+.picker-card strong {
+    overflow-wrap: anywhere;
+}
+
+.picker-visibility {
+    font-size: 10px;
+    color: #c9a45c;
+    letter-spacing: 1px;
+}
+
+.picker-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+/* Illustration de l'infobox */
+
+.infobox-image-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+#infobox-image-preview {
+    display: block;
+
+    max-width: 100%;
+    max-height: 230px;
+
+    object-fit: contain;
+
+    margin: 15px auto;
+
+    border: 1px solid #51443b;
+}
+
+#infobox-image-preview[hidden] {
+    display: none;
+}
+
+#infobox-image-status {
+    color: #c9a45c;
+    font-size: 13px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+    <header class="scriptorium-header">
+
+        <a href="scriptorium.html"
+           class="scriptorium-brand">
+
+            <img src="assets/sceaux/armoiries.png"
+                 alt="Armoiries du wiki">
+
+            <div>
+                <span class="eyebrow">SCRIPTORIVM</span>
+                <h1>NOVA PAGINA</h1>
+                <p>Verba manent, memoria vivit.</p>
+            </div>
+
+        </a>
+
+        <div id="wiki-account"
+             class="wiki-account"
+             aria-live="polite">
+        </div>
+
+    </header>
+
+    <main class="scriptorium-main">
+
+        <section id="editor-loading">
+            <h2>Verificatio</h2>
+            <p>Vérification des autorisations...</p>
+        </section>
+
+        <section id="editor-denied" hidden>
+
+            <h2>Accessvs negatvs</h2>
+
+            <p>Cette page est réservée à l'administration.</p>
+
+            <a href="index.html">Retour à l'encyclopédie</a>
+
+        </section>
+
+        <section id="editor-panel" hidden>
+
+            <a href="scriptorium.html">
+                ← Retour au Scriptorium
+            </a>
+
+            <h2>Créer un article</h2>
+
+            <form id="article-form">
+
+                <fieldset class="editor-section">
+
+                    <legend>Identitas — Identification</legend>
+
+                    <label for="article-title">
+                        Titre de l'article
+                    </label>
+
+                    <input id="article-title"
+                           type="text"
+                           maxlength="200"
+                           placeholder="Baudouin Ier de Constantinople"
+                           required>
+
+                    <label for="article-slug">
+                        Identifiant unique
+                    </label>
+
+                    <input id="article-slug"
+                           type="text"
+                           maxlength="200"
+                           pattern="[a-z0-9]+(-[a-z0-9]+)*"
+                           required>
+
+                    <div class="editor-grid">
+
+                        <div>
+
+                            <label for="article-type">
+                                Type d'article
+                            </label>
+
+                            <select id="article-type">
+                                <option value="libre">Article libre</option>
+                                <option value="personnage">Personnage</option>
+                                <option value="fonction">Fonction</option>
+                                <option value="institution">Institution</option>
+                                <option value="objet">Objet</option>
+                                <option value="evenement">Événement</option>
+                                <option value="document">Document</option>
+                            </select>
+
+                        </div>
+
+                        <div>
+
+                            <label for="article-universe">
+                                Univers
+                            </label>
+
+                            <select id="article-universe">
+                                <option value="in-universo">In universo</option>
+                                <option value="extra-universum">Extra universum</option>
+                                <option value="memoria">Memoria</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+                <fieldset class="editor-section">
+
+                    <legend>Archivum Secretum — Confidentialité</legend>
+
+                    <label class="visibility-option publica">
+
+                        <input type="radio"
+                               name="visibility"
+                               value="publica">
+
+                        <span>
+                            <strong>PVBLICA</strong>
+                            <small>Accessible à tous les visiteurs.</small>
+                        </span>
+
+                    </label>
+
+                    <label class="visibility-option privata">
+
+                        <input type="radio"
+                               name="visibility"
+                               value="privata">
+
+                        <span>
+                            <strong>PRIVATA</strong>
+                            <small>Accessible aux lecteurs autorisés.</small>
+                        </span>
+
+                    </label>
+
+                    <label class="visibility-option secreta">
+
+                        <input type="radio"
+                               name="visibility"
+                               value="secreta"
+                               checked>
+
+                        <span>
+                            <strong>SECRETA</strong>
+                            <small>Réservé à l'administrateur.</small>
+                        </span>
+
+                    </label>
+
+                </fieldset>
+
+                <fieldset class="editor-section">
+
+                    <legend>Classificatio — Classification</legend>
+
+                    <label for="article-aliases">
+                        Alias
+                    </label>
+
+                    <input id="article-aliases"
+                           type="text"
+                           placeholder="Baudouin VI de Hainaut, Baudouin IX de Flandre">
+
+                    <label for="article-categories">
+                        Catégories
+                    </label>
+
+                    <input id="article-categories"
+                           type="text"
+                           placeholder="Personnages, Empereurs latins">
+
+                    <small class="muted">
+                        Sépare les différentes entrées
+                        par des virgules.
+                    </small>
+
+                </fieldset>
+
+      
+
+<fieldset class="editor-section"
+          id="infobox-section">
+
+    <legend>
+        Tabulæ Encyclopædicæ — Infobox
+    </legend>
+
+    <label class="infobox-toggle">
+
+        <input type="checkbox"
+               id="infobox-enabled">
+
+        Ajouter une fiche encyclopédique
+
+    </label>
+
+    <p class="muted" id="infobox-description">
+
+        Les champs proposés dépendent du type
+        d'article sélectionné.
+
+    </p>
+
+    <div id="infobox-editor" hidden>
+
+        <div class="infobox-editor-layout">
+
+            <div class="infobox-form-panel">
+
+                <h3>Identitas</h3>
+
+                <label for="infobox-title">
+                    Titre principal
+                </label>
+
+                <input type="text"
+                       id="infobox-title"
+                       placeholder="Titre de l'article">
+
+                <label for="infobox-subtitle">
+                    Sous-titre
+                </label>
+
+                <input type="text"
+                       id="infobox-subtitle"
+                       placeholder="Titulature, nom original...">
+
+                <h3>Illustratio</h3>
+
+                <div class="infobox-media-placeholder">
+
+                    <span class="media-symbol">▧</span>
+
+                    <strong>
+                        Bibliothèque multimédia
+                    </strong>
+
+                    <small>
+                        Disponible prochainement
+                        dans Mediatheca.
+                    </small>
+
+                </div>
+
+<label for="infobox-image">
+    Illustration
+</label>
+
+<input type="text"
+       id="infobox-image"
+       placeholder="URL externe ou média sélectionné">
+
+<div class="infobox-image-actions">
+
+    <button type="button" id="infobox-pick-image">
+        Choisir dans Mediatheca
+    </button>
+
+    <button type="button" id="infobox-remove-image">
+        Retirer
+    </button>
+
+</div>
+
+<img id="infobox-image-preview"
+     alt="Prévisualisation de l'illustration"
+     hidden>
+
+<p id="infobox-image-status" role="status"></p>
+                <label for="infobox-caption">
+                    Légende de l'illustration
+                </label>
+
+                <input type="text"
+                       id="infobox-caption"
+                       placeholder="Description de l'image">
+
+                <section id="infobox-offices-section"
+                         hidden>
+
+                    <h3>Officia — Fonctions</h3>
+
+                    <div id="infobox-offices"></div>
+
+                    <button type="button"
+                            id="infobox-add-office"
+                            class="editor-button">
+
+                        + Ajouter une fonction
+
+                    </button>
+
+                </section>
+
+                <div id="infobox-dynamic-fields"></div>
+
+                <p class="muted">
+
+                    Les liens encyclopédiques
+                    [[Titre de l'article]] sont
+                    également acceptés dans les champs.
+
+                </p>
+
+            </div>
+
+            <div class="infobox-preview-panel">
+
+                <div class="preview-heading">
+                    APERÇU DE L'INFOBOX
+                </div>
+
+                <div class="infobox-preview-content">
+
+                    <aside id="article-infobox"
+                           class="infobox"
+                           aria-label="Aperçu de la fiche"
+                           hidden>
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <p id="infobox-error"
+           role="alert"
+           hidden>
+        </p>
+
+    </div>
+
+</fieldset>
+             
+<fieldset class="editor-section">
+
+    <legend>Ars Scribendi — Rédaction</legend>
+
+    <div class="editor-mode-tabs"
+         role="group"
+         aria-label="Mode de rédaction">
+
+        <button type="button"
+                class="editor-mode"
+                data-mode="visual"
+                aria-pressed="false">
+            Éditeur visuel
+        </button>
+
+        <button type="button"
+                class="editor-mode active"
+                data-mode="source"
+                aria-pressed="true">
+            Code source
+        </button>
+
+        <button type="button"
+                class="editor-mode"
+                data-mode="split"
+                aria-pressed="false">
+            Mode mixte
+        </button>
+
+        <button type="button"
+                class="editor-mode"
+                data-mode="preview"
+                aria-pressed="false">
+            Aperçu
+        </button>
+
+    </div>
+
+    <div id="editor-toolbar"
+         class="editor-toolbar"
+         role="group"
+         aria-label="Outils de rédaction">
+
+        <button type="button"
+                data-tool="bold"
+                title="Gras"
+                aria-label="Gras">
+            <strong>G</strong>
+        </button>
+
+        <button type="button"
+                data-tool="italic"
+                title="Italique"
+                aria-label="Italique">
+            <em>I</em>
+        </button>
+
+        <button type="button"
+                data-tool="strike"
+                title="Texte barré"
+                aria-label="Texte barré">
+            <s>S</s>
+        </button>
+
+        <span class="toolbar-separator"></span>
+
+        <button type="button"
+                data-tool="h2"
+                title="Titre de section">
+            H2
+        </button>
+
+        <button type="button"
+                data-tool="h3"
+                title="Sous-section">
+            H3
+        </button>
+
+        <span class="toolbar-separator"></span>
+
+        <button type="button"
+                data-tool="list"
+                title="Liste à puces"
+                aria-label="Liste à puces">
+            • Liste
+        </button>
+
+        <button type="button"
+                data-tool="numbered"
+                title="Liste numérotée">
+            1. Liste
+        </button>
+
+        <button type="button"
+                data-tool="quote"
+                title="Citation">
+            ❝
+        </button>
+
+        <span class="toolbar-separator"></span>
+
+        <button type="button"
+                data-tool="wikilink"
+                title="Lien encyclopédique">
+            Lien wiki
+        </button>
+
+        <button type="button"
+                data-tool="external"
+                title="Lien externe">
+            URL
+        </button>
+
+        <button type="button"
+                data-tool="table"
+                title="Insérer un tableau">
+            ▦ Tableau
+        </button>
+
+        <button type="button"
+                data-tool="rule"
+                title="Séparateur horizontal">
+            ─
+        </button>
+
+        <span class="toolbar-separator"></span>
+
+        <button type="button"
+                data-tool="undo"
+                title="Annuler"
+                aria-label="Annuler">
+            ↶
+        </button>
+
+        <button type="button"
+                data-tool="media"
+                title="Insérer une illustration">
+                🖼 Illustration
+        </button>
+
+        <button type="button"
+                data-tool="gallery"
+                title="Insérer ou modifier une galerie">
+                Galerie
+        </button>
+
+        <button type="button"
+                data-tool="redo"
+                title="Rétablir"
+                aria-label="Rétablir">
+            ↷
+        </button>
+
+    </div>
+
+    <div id="editor-workspace"
+         class="editor-workspace mode-source">
+
+        
+<div id="editor-visual-panel" hidden>
+
+    <div id="visual-toolbar"
+         class="editor-toolbar"
+         role="group"
+         aria-label="Outils de rédaction visuelle">
+
+        <button type="button"
+                data-visual-command="bold"
+                title="Gras">
+            <strong>G</strong>
+        </button>
+
+        <button type="button"
+                data-visual-command="italic"
+                title="Italique">
+            <em>I</em>
+        </button>
+
+        <button type="button"
+                data-visual-command="strikeThrough"
+                title="Texte barré">
+            <s>S</s>
+        </button>
+
+        <span class="toolbar-separator"></span>
+
+        <button type="button"
+                data-visual-command="formatBlock"
+                data-value="p"
+                title="Paragraphe">
+            ¶
+        </button>
+
+        <button type="button"
+                data-visual-command="formatBlock"
+                data-value="h2"
+                title="Titre de section">
+            H2
+        </button>
+
+        <button type="button"
+                data-visual-command="formatBlock"
+                data-value="h3"
+                title="Sous-section">
+            H3
+        </button>
+
+        <span class="toolbar-separator"></span>
+
+        <button type="button"
+                data-visual-command="insertUnorderedList">
+            • Liste
+        </button>
+
+        <button type="button"
+                data-visual-command="insertOrderedList">
+            1. Liste
+        </button>
+
+        <button type="button"
+                data-visual-command="formatBlock"
+                data-value="blockquote"
+                title="Citation">
+            ❝
+        </button>
+
+        <span class="toolbar-separator"></span>
+
+        <button type="button"
+                data-visual-action="wikilink">
+            Lien wiki
+        </button>
+
+        <button type="button"
+                data-visual-action="external">
+            URL
+        </button>
+
+        <button type="button"
+                data-visual-action="table">
+            ▦ Tableau
+        </button>
+
+        <button type="button"
+                data-visual-action="media"
+                title="Insérer une illustration">
+            🖼 Illustration
+        </button>
+
+       <button type="button"
+               data-visual-action="gallery"
+               title="Insérer une galerie">
+           ▦ Galerie
+       </button>
+
+        <button type="button"
+                data-visual-command="insertHorizontalRule">
+            ─
+        </button>
+
+        <span class="toolbar-separator"></span>
+
+        <button type="button"
+                data-visual-command="undo"
+                title="Annuler">
+            ↶
+        </button>
+
+        <button type="button"
+                data-visual-command="redo"
+                title="Rétablir">
+            ↷
+        </button>
+
+        <button type="button"
+                data-visual-command="removeFormat"
+                title="Effacer la mise en forme">
+            Tx
+        </button>
+
+    </div>
+
+    <div id="editor-visual"
+         class="article-body visual-editable"
+         contenteditable="true"
+         role="textbox"
+         aria-label="Contenu encyclopédique"
+         aria-multiline="true"
+         spellcheck="true"
+         data-placeholder="Commence ici la rédaction de ton article...">
+    </div>
+
+    <div class="visual-footer">
+
+        <span>EDITOR VISVALIS</span>
+
+        <span id="visual-sync-status"
+              aria-live="polite">
+            Prêt
+        </span>
+
+    </div>
+
+</div>
+
+
+        <div id="editor-source-panel">
+
+            <label for="article-content">
+                Texte encyclopédique (Markdown)
+            </label>
+
+            <textarea id="article-content"
+                      rows="20"
+                      spellcheck="true"
+                      placeholder="Commence ici la rédaction..."></textarea>
+
+        </div>
+
+        <div id="editor-preview-panel" hidden>
+
+            <div class="preview-heading">
+                APERÇU ENCYCLOPÉDIQUE
+            </div>
+
+            <div id="editor-preview"
+                 class="article-body">
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="editor-statusbar">
+
+        <small>
+            Les liens internes utilisent la syntaxe
+            [[Titre de l'article]].
+        </small>
+
+        <small id="editor-counter">
+            0 mot · 0 caractère
+        </small>
+
+    </div>
+
+</fieldset>
+
+
+                <p id="editor-message"
+                   role="status"
+                   aria-live="polite"
+                   hidden>
+                </p>
+
+                <div class="editor-actions">
+
+                    <button type="submit"
+                            class="editor-button"
+                            value="draft">
+                        Enregistrer le brouillon
+                    </button>
+
+                    <button type="submit"
+                            class="editor-button primary"
+                            value="published">
+                        Publier l'article
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="scriptorium-footer">
+
+        <p>NON POTESTAS, SED AMICITIA</p>
+        <small>Nova Pagina — v0.3.0-dev</small>
+
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,163 @@
+
+/* ==========================================
+   INTEGRATIO PORTAE
+   Interface des comptes
+   v0.3.0
+   ========================================== */
+
+.header-tools {
+
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+
+}
+
+.wiki-account {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+
+}
+
+.account-identity {
+
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    line-height: 1.4;
+
+}
+
+.account-name {
+
+    color: var(--gold-light);
+    font-size: 15px;
+
+}
+
+.account-role {
+
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+
+}
+
+.account-role.account-admin {
+
+    color: var(--gold);
+
+}
+
+.account-actions {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+}
+
+.account-button {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 7px 12px;
+
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+
+    color: var(--gold-light);
+    font-size: 13px;
+
+    cursor: pointer;
+    text-decoration: none;
+
+    transition:
+        background .2s,
+        border-color .2s;
+
+}
+
+.account-button:hover:not(:disabled) {
+
+    background: var(--panel-hover);
+    border-color: var(--gold);
+    text-decoration: none;
+
+}
+
+.account-button:focus-visible {
+
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+
+}
+
+.scriptorium-button {
+
+    background: var(--purple);
+    border-color: var(--gold);
+
+}
+
+.logout-button {
+
+    color: var(--muted);
+
+}
+
+.account-button:disabled {
+
+    opacity: .5;
+    cursor: not-allowed;
+
+}
+
+@media (max-width: 800px) {
+
+    .header-tools {
+
+        align-items: center;
+        width: 100%;
+
+    }
+
+    .wiki-account {
+
+        justify-content: center;
+
+    }
+
+    .account-identity {
+
+        text-align: center;
+
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .wiki-account {
+
+        flex-direction: column;
+        gap: 8px;
+
+    }
+
+    .account-actions {
+
+        justify-content: center;
+
+    }
+
+}

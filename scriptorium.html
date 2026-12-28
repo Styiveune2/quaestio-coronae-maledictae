@@ -1,0 +1,828 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Scriptorium — Qvaestio Coronæ Maledictæ</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/wiki.css">
+    <link rel="stylesheet" href="css/account.css">
+    <link rel="stylesheet" href="css/scriptorium.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script defer src="js/config.js"></script>
+    <script defer src="js/supabase.js"></script>
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/repository.js"></script>
+    <script defer src="js/account.js"></script>
+    <script defer src="js/civitas.js"></script>
+    <script defer src="js/tabularium.js"></script>
+    <script defer src="js/officia.js"></script>
+    <script defer src="js/scriptorium.js"></script>
+
+    <style>
+
+/* ==========================================
+   TABVLARIVM
+   ========================================== */
+
+#tabularium {
+    margin-top: 40px;
+}
+
+.tabularium-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.tabularium-filters {
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+
+    gap: 10px;
+
+    margin: 20px 0;
+}
+
+.tabularium-filters input,
+.tabularium-filters select {
+    box-sizing: border-box;
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 10px;
+
+    background: #19141e;
+
+    color: #ead09a;
+
+    border: 1px solid #594735;
+    border-radius: 4px;
+
+    font: inherit;
+}
+
+#tabularium-count,
+.tabularium-details {
+    font-size: 13px;
+
+    color: #b7a89c;
+}
+
+.tabularium-card {
+    display: grid;
+
+    grid-template-columns: 1fr auto;
+
+    gap: 10px;
+
+    padding: 18px;
+
+    margin-bottom: 10px;
+
+    background: #211a27;
+
+    border: 1px solid #554638;
+    border-radius: 4px;
+}
+
+.tabularium-card h3 {
+    margin: 0;
+
+    color: #ead09a;
+}
+
+.tabularium-badges {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    align-items: center;
+}
+
+.tabularium-badge {
+    padding: 4px 8px;
+
+    font-size: 11px;
+
+    background: #19141e;
+
+    border: 1px solid #594735;
+    border-radius: 3px;
+}
+
+.tabularium-badge[data-status="published"] {
+    color: #a4d5ab;
+
+    border-color: #52775b;
+}
+
+.tabularium-badge[data-status="draft"] {
+    color: #e6c27a;
+
+    border-color: #9c7945;
+}
+
+.tabularium-badge[data-status="archived"] {
+    color: #b5adb8;
+}
+
+.tabularium-badge[data-visibility="secreta"] {
+    color: #e29999;
+
+    border-color: #925454;
+}
+
+.tabularium-badge[data-visibility="privata"] {
+    color: #c6a9eb;
+
+    border-color: #70558a;
+}
+
+.tabularium-actions {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+.tabularium-button,
+.tabularium-pagination button {
+    display: inline-block;
+
+    padding: 8px 12px;
+
+    color: #ead09a;
+
+    background: #281e31;
+
+    border: 1px solid #80673e;
+    border-radius: 3px;
+
+    font: inherit;
+    font-size: 13px;
+
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+.tabularium-button:hover {
+    background: #3a2846;
+}
+
+.tabularium-archive {
+    color: #e6b38d;
+
+    border-color: #896547;
+}
+
+.tabularium-pagination {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    margin: 20px 0;
+}
+
+.tabularium-pagination button:disabled {
+    opacity: 0.35;
+
+    cursor: not-allowed;
+}
+
+#tabularium-message {
+    color: #ead09a;
+
+    padding: 10px;
+
+    border: 1px solid #80673e;
+
+    border-radius: 4px;
+}
+
+@media (max-width: 850px) {
+
+    .tabularium-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tabularium-card {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .tabularium-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .tabularium-pagination {
+        gap: 8px;
+    }
+
+}
+
+</style>
+
+<style>
+
+/* ==========================================
+   CIVITAS
+   ========================================== */
+
+#civitas {
+    margin-top: 40px;
+}
+
+#civitas-message {
+    color: #b7a89c;
+
+    font-size: 13px;
+}
+
+.civitas-card {
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 16px;
+
+    margin: 10px 0;
+
+    background: #211a27;
+
+    border: 1px solid #554638;
+    border-radius: 4px;
+}
+
+.civitas-card > div {
+    flex: 1;
+
+    min-width: 180px;
+}
+
+.civitas-card h3 {
+    color: #ead09a;
+
+    margin: 0;
+}
+
+.civitas-card p {
+    color: #b7a89c;
+
+    margin: 5px 0 0;
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   ACCESSVS
+   ========================================== */
+
+.accessus-dialog {
+    box-sizing: border-box;
+
+    width: 580px;
+
+    max-width: 94vw;
+    max-height: 90vh;
+
+    overflow: auto;
+
+    padding: 25px;
+
+    color: #e0d4c9;
+
+    background: #211a27;
+
+    border: 1px solid #80673e;
+    border-radius: 5px;
+}
+
+.accessus-dialog::backdrop {
+    background: #08060cdd;
+
+    backdrop-filter: blur(4px);
+}
+
+.accessus-dialog h2 {
+    color: #c9a45c;
+
+    letter-spacing: 3px;
+
+    margin-top: 0;
+}
+
+.accessus-reader {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 12px;
+
+    margin: 8px 0;
+
+    background: #19141e;
+
+    border: 1px solid #594735;
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
+.accessus-reader strong,
+.accessus-reader small {
+    display: block;
+
+    overflow-wrap: anywhere;
+}
+
+.accessus-reader small {
+    margin-top: 4px;
+
+    color: #b7a89c;
+}
+
+.accessus-reader input {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    accent-color: #b18bd3;
+}
+
+.accessus-administrator {
+    color: #c9a45c;
+
+    font-style: italic;
+    font-size: 13px;
+}
+
+.accessus-dialog button:disabled {
+    opacity: 0.4;
+}
+
+</style>
+
+<style>
+
+/* ==========================================
+   MEMORIA REVISIONVM
+   ========================================== */
+
+.memoria-dialog {
+    box-sizing: border-box;
+
+    width: 850px;
+
+    max-width: 94vw;
+    max-height: 90vh;
+
+    overflow: auto;
+
+    padding: 25px;
+
+    color: #e0d4c9;
+
+    background: #19141e;
+
+    border: 1px solid #80673e;
+    border-radius: 6px;
+}
+
+.memoria-dialog::backdrop {
+    background: #08060cdd;
+
+    backdrop-filter: blur(4px);
+}
+
+.memoria-dialog h2 {
+    color: #c9a45c;
+
+    letter-spacing: 3px;
+
+    margin-top: 0;
+}
+
+#memoria-filter {
+    width: 100%;
+
+    background: #211a27;
+
+    color: #ead09a;
+
+    border: 1px solid #594735;
+
+    padding: 12px;
+}
+
+.memoria-card {
+    padding: 15px;
+
+    margin: 10px 0;
+
+    background: #211a27;
+
+    border: 1px solid #554638;
+    border-radius: 4px;
+}
+
+.memoria-card h3 {
+    color: #ead09a;
+
+    margin: 0 0 8px;
+}
+
+.memoria-card p {
+    color: #b7a89c;
+
+    font-size: 13px;
+}
+
+#memoria-detail {
+    border-top: 1px solid #80673e;
+
+    padding-top: 20px;
+
+    margin-top: 25px;
+
+    margin-bottom: 20px;
+}
+
+#memoria-detail pre {
+    box-sizing: border-box;
+
+    max-width: 100%;
+
+    padding: 15px;
+
+    color: #e0d4c9;
+
+    background: #100d13;
+
+    border: 1px solid #554638;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+
+    font-size: 13px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+    <header class="scriptorium-header">
+
+        <a href="index.html" class="scriptorium-brand">
+
+            <img src="assets/sceaux/armoiries.png"
+                 alt="Armoiries du wiki">
+
+            <div>
+                <span class="eyebrow">
+                    QVAESTIO CORONÆ MALEDICTÆ
+                </span>
+
+                <h1>SCRIPTORIVM</h1>
+
+                <p>Verba manent, memoria vivit.</p>
+            </div>
+
+        </a>
+
+        <div id="wiki-account"
+             class="wiki-account"
+             aria-live="polite">
+        </div>
+
+    </header>
+
+    <main class="scriptorium-main">
+
+        <section id="scriptorium-loading">
+            <h2>Verificatio</h2>
+            <p>Vérification des autorisations...</p>
+        </section>
+
+        <section id="scriptorium-denied" hidden>
+
+            <span class="eyebrow">ACCESSVS NEGATVS</span>
+
+            <h2>Accès réservé</h2>
+
+            <p>
+                Le Scriptorium est exclusivement réservé
+                à l'administration du wiki.
+            </p>
+
+            <a href="login.html">Se connecter</a>
+            <br>
+            <a href="index.html">Retour à l'encyclopédie</a>
+
+        </section>
+
+        <section id="scriptorium-dashboard" hidden>
+
+            <div class="scriptorium-welcome">
+
+                <span class="eyebrow">
+                    PRIMVS ADMINISTRATOR
+                </span>
+
+                <h2 id="scriptorium-greeting">
+                    Salve, Administrator
+                </h2>
+
+                <p>
+                    Bienvenue dans le Scriptorium,
+                    espace de rédaction et de conservation
+                    des archives de la Quête.
+                </p>
+
+            </div>
+
+            <h2>Statistiques des archives</h2>
+
+            <div class="statistics-grid">
+
+                <div class="stat-card">
+                    <strong id="stat-total">—</strong>
+                    <span>Articles</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong id="stat-published">—</strong>
+                    <span>Publiés</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong id="stat-drafts">—</strong>
+                    <span>Brouillons</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong id="stat-private">—</strong>
+                    <span>Non publics</span>
+                </div>
+
+            </div>
+
+            <h2>Officia Scriptorii</h2>
+
+            <div class="scriptorium-grid">
+
+    <button class="scriptorium-card"
+            type="button"
+            id="create-article-button">
+
+        <span class="office-symbol">✎</span>
+        <strong>Créer un article</strong>
+        <small>Nova pagina</small>
+
+    </button>
+
+    <button class="scriptorium-card"
+            type="button"
+            id="office-edit">
+
+        <span class="office-symbol">✐</span>
+        <strong>Modifier un article</strong>
+        <small>Emendatio</small>
+
+    </button>
+
+    <button class="scriptorium-card"
+            type="button"
+            id="office-drafts">
+
+        <span class="office-symbol">▤</span>
+        <strong>Brouillons</strong>
+        <small>Scripta imperfecta</small>
+
+    </button>
+
+    <button class="scriptorium-card"
+            type="button"
+            id="office-history">
+
+        <span class="office-symbol">◷</span>
+        <strong>Historique</strong>
+        <small>Memoria revisionum</small>
+
+    </button>
+
+    <button class="scriptorium-card"
+            type="button"
+            id="office-permissions">
+
+        <span class="office-symbol">⚿</span>
+        <strong>Autorisations</strong>
+        <small>Archivum secretum</small>
+
+    </button>
+
+    <button class="scriptorium-card"
+            type="button"
+            id="office-users">
+
+        <span class="office-symbol">♙</span>
+        <strong>Utilisateurs</strong>
+        <small>Civitas</small>
+
+    </button>
+
+    <button class="scriptorium-card"
+            type="button"
+            id="office-categories">
+
+        <span class="office-symbol">❧</span>
+        <strong>Catégories</strong>
+        <small>Categoriae</small>
+
+    </button>
+
+    <button class="scriptorium-card"
+            type="button"
+            id="office-archives">
+
+        <span class="office-symbol">▣</span>
+        <strong>Archives</strong>
+        <small>Archivum</small>
+
+    </button>
+
+    <button class="scriptorium-card"
+            type="button"
+            id="office-media">
+
+        <span class="office-symbol">▧</span>
+        <strong>Mediatheca</strong>
+        <small>Imagines et documenta</small>
+
+    </button>
+
+</div>
+
+            <section id="civitas">
+
+    <div class="tabularium-header">
+
+        <h2>CIVITAS — Registre des lecteurs</h2>
+
+        <button type="button"
+                id="civitas-refresh"
+                class="tabularium-button">
+            Actualiser
+        </button>
+
+    </div>
+
+    <p id="civitas-message"></p>
+
+    <div id="civitas-list"></div>
+
+</section>
+            <section id="tabularium">
+
+    <div class="tabularium-header">
+
+        <h2>TABVLARIVM — Registre des articles</h2>
+
+        <a href="mediatheca.html"
+           class="tabularium-button">
+            Mediatheca
+        </a>
+
+    </div>
+
+    <div class="tabularium-filters">
+
+        <input type="search"
+               id="tabularium-search"
+               placeholder="Rechercher un article..."
+               aria-label="Rechercher un article">
+
+        <select id="tabularium-status"
+                aria-label="Statut">
+
+            <option value="">Tous les statuts</option>
+            <option value="published">Publiés</option>
+            <option value="draft">Brouillons</option>
+            <option value="archived">Archivés</option>
+
+        </select>
+
+        <select id="tabularium-visibility"
+                aria-label="Visibilité">
+
+            <option value="">Toutes les visibilités</option>
+            <option value="publica">Publica</option>
+            <option value="privata">Privata</option>
+            <option value="secreta">Secreta</option>
+
+        </select>
+
+        <select id="tabularium-category"
+                aria-label="Catégorie">
+
+            <option value="">Toutes les catégories</option>
+
+        </select>
+
+    </div>
+
+    <p id="tabularium-count"></p>
+
+    <p id="tabularium-message" hidden></p>
+
+    <div id="tabularium-list"></div>
+
+    <div class="tabularium-pagination">
+
+        <button type="button"
+                id="tabularium-previous">
+            ← Précédent
+        </button>
+
+        <span id="tabularium-page"></span>
+
+        <button type="button"
+                id="tabularium-next">
+            Suivant →
+        </button>
+
+    </div>
+
+</section>
+            <p id="scriptorium-error"
+               role="alert"
+               hidden>
+            </p>
+
+            <p class="ornament">
+                ◆ ───── ✦ ───── ◆
+            </p>
+
+            <a href="index.html">
+                ← Retour à l'encyclopédie
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="scriptorium-footer">
+
+        <p>NON POTESTAS, SED AMICITIA</p>
+
+        <small>
+            Scriptorium — v0.3.0-dev
+        </small>
+
+    </footer>
+
+</body>
+
+</html>

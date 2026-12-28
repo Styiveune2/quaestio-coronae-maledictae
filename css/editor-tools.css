@@ -1,0 +1,244 @@
+
+/* ==========================================
+   ARS SCRIBENDI
+   Instrumenta Scribendi
+   ========================================== */
+
+.editor-mode-tabs {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    border-bottom: 1px solid var(--border);
+
+}
+
+.editor-mode {
+
+    padding: 12px 18px;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font: inherit;
+
+}
+
+.editor-mode.active {
+
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+    background: var(--panel-hover);
+
+}
+
+.editor-mode:hover {
+
+    color: var(--gold-light);
+
+}
+
+.editor-toolbar {
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+
+    padding: 10px;
+    background: var(--panel-hover);
+    border: 1px solid var(--border);
+    border-top: 0;
+
+}
+
+.editor-toolbar button {
+
+    min-width: 34px;
+    min-height: 34px;
+    padding: 6px 10px;
+
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+
+    color: var(--gold-light);
+    cursor: pointer;
+    font: inherit;
+
+}
+
+.editor-toolbar button:hover:not(:disabled) {
+
+    background: var(--purple);
+    border-color: var(--gold);
+
+}
+
+.editor-toolbar button:disabled {
+
+    opacity: .4;
+    cursor: not-allowed;
+
+}
+
+.editor-toolbar button:focus-visible,
+.editor-mode:focus-visible {
+
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+
+}
+
+.toolbar-separator {
+
+    height: 24px;
+    width: 1px;
+    margin: 0 4px;
+    background: var(--border);
+
+}
+
+.editor-workspace {
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+
+    margin-top: 15px;
+
+}
+
+.editor-workspace.mode-split {
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+}
+
+#editor-source-panel,
+#editor-preview-panel {
+
+    min-width: 0;
+
+}
+
+#editor-source-panel textarea {
+
+    box-sizing: border-box;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    min-height: 450px;
+    line-height: 1.8;
+
+}
+
+#editor-preview-panel {
+
+    background: var(--background);
+    border: 1px solid var(--border);
+    overflow: hidden;
+
+}
+
+.preview-heading {
+
+    padding: 12px 18px;
+
+    background: var(--panel-hover);
+    border-bottom: 1px solid var(--border);
+
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+
+}
+
+#editor-preview {
+
+    min-height: 450px;
+    padding: 20px;
+    overflow-wrap: anywhere;
+    overflow-x: auto;
+
+}
+
+#editor-preview img {
+
+    max-width: 100%;
+    height: auto;
+
+}
+
+#editor-preview table {
+
+    max-width: 100%;
+
+}
+
+.editor-statusbar {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 12px 0;
+    color: var(--muted);
+
+}
+
+.editor-statusbar small {
+
+    font-size: 12px;
+
+}
+
+@media (max-width: 850px) {
+
+    .editor-workspace.mode-split {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    #editor-source-panel textarea {
+
+        min-height: 300px;
+
+    }
+
+    #editor-preview {
+
+        min-height: 250px;
+
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .editor-mode {
+
+        flex: 1;
+        padding: 10px 6px;
+        font-size: 13px;
+
+    }
+
+    .editor-toolbar {
+
+        gap: 4px;
+
+    }
+
+    .toolbar-separator {
+
+        display: none;
+
+    }
+
+}

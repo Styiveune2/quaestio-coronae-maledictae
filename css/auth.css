@@ -1,0 +1,167 @@
+
+/* =========================================
+   PORTA SCRIPTORII
+   ========================================= */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    box-sizing: border-box;
+    background: radial-gradient(
+        ellipse at top,
+        #321b40,
+        #100d13 65%
+    );
+}
+
+.auth-brand {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-brand img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.auth-brand h1 {
+    font-size: clamp(18px, 3vw, 28px);
+    color: var(--gold-light);
+    letter-spacing: 2px;
+}
+
+.auth-brand p {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    box-sizing: border-box;
+    padding: 32px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 15px 50px #0006;
+}
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.auth-heading h2 {
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    font-size: 25px;
+}
+
+.auth-heading p {
+    color: var(--muted);
+}
+
+.auth-seal {
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.auth-ornament {
+    margin: 20px 0;
+    color: var(--gold);
+}
+
+.auth-card label {
+    display: block;
+    margin: 15px 0 8px;
+    color: var(--gold-light);
+    font-size: 14px;
+}
+
+.auth-card input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font: inherit;
+}
+
+.auth-card input:focus {
+    outline: 1px solid var(--gold);
+}
+
+.auth-card button {
+    width: 100%;
+    margin-top: 24px;
+    padding: 13px;
+    background: var(--gold);
+    color: #100d13;
+    border: none;
+    border-radius: 4px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-card button:hover {
+    background: var(--gold-light);
+}
+
+.auth-card button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.auth-notice,
+.auth-footer {
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+}
+
+.auth-notice {
+    margin-top: 25px;
+}
+
+.auth-footer {
+    margin-top: 25px;
+}
+
+#auth-message {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+}
+
+#auth-message.success {
+    color: #9ac89a;
+}
+
+#auth-message.error {
+    color: #e58b8b;
+}
+
+#connected-panel {
+    text-align: center;
+}
+
+#connected-name {
+    color: var(--gold-light);
+}
+
+#connected-role {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.auth-card [hidden] {
+    display: none !important;
+}

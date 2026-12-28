@@ -745,3 +745,791 @@
 .category-card small {
     color: var(--muted);
 }
+/* ==========================================
+   LVMEN
+   Visionneuse encyclopédique
+   ========================================== */
+
+img.lumen-enabled {
+    cursor: zoom-in;
+    transition: filter 0.2s ease;
+}
+
+img.lumen-enabled:hover {
+    filter: brightness(1.12);
+}
+
+img.lumen-enabled:focus-visible {
+    outline: 2px solid #c9a45c;
+    outline-offset: 4px;
+}
+
+/* Fenêtre principale */
+
+#lumen-dialog {
+    box-sizing: border-box;
+
+    width: max-content;
+    max-width: 94vw;
+    max-height: 94vh;
+
+    margin: auto;
+    padding: 18px;
+
+    color: #ead09a;
+    background: #19141e;
+
+    border: 1px solid #80673e;
+    border-radius: 6px;
+
+    box-shadow: 0 0 70px #000000a0;
+
+    overflow: auto;
+}
+
+#lumen-dialog::backdrop {
+    background: rgba(8, 6, 12, 0.92);
+    backdrop-filter: blur(5px);
+}
+
+#lumen-dialog[open] {
+    animation: lumen-reveal 0.25s ease both;
+}
+
+/* En-tête */
+
+.lumen-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+    margin-bottom: 15px;
+}
+
+.lumen-title {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #c9a45c;
+}
+
+#lumen-close {
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    font-size: 26px;
+    line-height: 1;
+
+    color: #ead09a;
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 3px;
+
+    cursor: pointer;
+}
+
+#lumen-close:hover {
+    background: #302039;
+    border-color: #80673e;
+}
+
+/* Illustration */
+
+.lumen-figure {
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#lumen-image {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 76vh;
+
+    object-fit: contain;
+}
+
+#lumen-caption {
+    max-width: 700px;
+
+    padding: 16px 8px 4px;
+
+    font-size: 15px;
+    font-style: italic;
+    text-align: center;
+
+    color: #d3c4b1;
+}
+
+/* Animation */
+
+@keyframes lumen-reveal {
+
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    #lumen-dialog {
+        padding: 10px;
+        max-width: 96vw;
+    }
+
+    #lumen-image {
+        max-height: 70vh;
+    }
+
+    .lumen-title {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    #lumen-caption {
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #lumen-dialog[open] {
+        animation: none;
+    }
+}
+/* ==========================================
+   PINACOTHECA
+   Galeries encyclopédiques
+   ========================================== */
+
+.wiki-gallery {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+
+    gap: 16px;
+
+    width: 100%;
+
+    margin: 25px 0;
+    padding: 18px;
+
+    box-sizing: border-box;
+
+    background: #19141e;
+
+    border: 1px solid #554638;
+    border-radius: 5px;
+
+    clear: both;
+}
+
+/* Cartes individuelles */
+
+.wiki-gallery > .gallery-item {
+    display: flex;
+
+    flex-direction: column;
+    align-items: center;
+
+    float: none !important;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    margin: 0 !important;
+    padding: 10px;
+
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    background: #211a27;
+
+    border: 1px solid #594735;
+    border-radius: 4px;
+
+    transition: border-color 0.2s ease;
+}
+
+.wiki-gallery > .gallery-item:hover {
+    border-color: #c9a45c;
+}
+
+/* Illustrations */
+
+.wiki-gallery .gallery-item img {
+    display: block;
+
+    width: 100%;
+    height: 190px;
+
+    object-fit: contain;
+
+    background: #141017;
+
+    border-radius: 2px;
+}
+
+/* Légendes */
+
+.wiki-gallery .wiki-media-caption {
+    display: block;
+
+    width: 100%;
+
+    padding: 10px 4px 3px;
+
+    color: #d3c4b1;
+
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+/* Médias inaccessibles ou non chargés */
+
+.wiki-gallery > .gallery-item[hidden],
+.wiki-gallery img[hidden] {
+    display: none !important;
+}
+
+.wiki-gallery > .gallery-item:has(img[hidden]) {
+    display: none !important;
+}
+
+.wiki-gallery:not(:has(> .gallery-item:not([hidden]))) {
+    display: none;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .wiki-gallery {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .wiki-gallery > .gallery-item {
+        padding: 5px;
+    }
+
+    .wiki-gallery .gallery-item img {
+        height: 130px;
+    }
+
+    .wiki-gallery .wiki-media-caption {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 340px) {
+
+    .wiki-gallery {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* ==========================================
+   PINACOTHECA
+   Compositeur de galeries
+   ========================================== */
+
+.gallery-editor-dialog {
+    box-sizing: border-box;
+
+    width: min(720px, 94vw);
+    max-width: 94vw;
+    max-height: 90vh;
+
+    overflow: auto;
+}
+
+.gallery-editor-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin: 20px 0;
+}
+
+.gallery-editor-row {
+    display: grid;
+
+    grid-template-columns: 95px minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 15px;
+    padding: 12px;
+
+    background: #211a27;
+
+    border: 1px solid #554638;
+    border-radius: 4px;
+}
+
+.gallery-editor-thumbnail {
+    width: 95px;
+    height: 95px;
+
+    object-fit: contain;
+
+    background: #141017;
+
+    border-radius: 3px;
+}
+
+.gallery-editor-thumbnail[hidden] {
+    visibility: hidden;
+    display: block;
+}
+
+.gallery-editor-details {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 8px;
+}
+
+.gallery-editor-caption {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.gallery-editor-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.gallery-editor-controls button {
+    padding: 5px 12px;
+}
+
+.gallery-editor-counter {
+    font-size: 13px;
+    color: #b7a58d;
+}
+
+.gallery-remove {
+    color: #e29999 !important;
+}
+
+.gallery-add {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.gallery-editor-footer {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.gallery-editor-dialog button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+@media (max-width: 500px) {
+
+    .gallery-editor-row {
+        grid-template-columns: 65px minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .gallery-editor-thumbnail {
+        width: 65px;
+        height: 65px;
+    }
+}
+/* ==========================================
+   PINACOTHECA — EDITOR VISUALIS
+   ========================================== */
+
+.visual-gallery {
+    cursor: pointer;
+
+    user-select: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.visual-gallery:hover {
+    border-color: #c9a45c;
+
+    box-shadow: 0 0 12px #c9a45c35;
+}
+
+.visual-gallery img {
+    cursor: pointer;
+}
+
+/* Conserver les emplacements dans l'éditeur */
+
+.visual-gallery > .gallery-item:has(img[hidden]) {
+    display: flex !important;
+}
+
+.visual-gallery .gallery-item img[hidden] {
+    display: none !important;
+}
+/* ==========================================
+   LVMEN — NAVIGATION PINACOTHECAE
+   ========================================== */
+
+.lumen-navigation {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 30px;
+
+    margin-top: 15px;
+    padding-top: 15px;
+
+    border-top: 1px solid #554638;
+}
+
+.lumen-navigation[hidden] {
+    display: none !important;
+}
+
+.lumen-navigation button {
+    width: 44px;
+    height: 36px;
+
+    padding: 0;
+
+    color: #ead09a;
+    background: #241a2d;
+
+    border: 1px solid #80673e;
+    border-radius: 4px;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.lumen-navigation button:hover {
+    background: #483059;
+    border-color: #c9a45c;
+}
+
+#lumen-counter {
+    min-width: 70px;
+
+    text-align: center;
+    font-size: 14px;
+
+    color: #c9a45c;
+
+    font-variant-numeric: tabular-nums;
+}
+/* ==========================================
+   PRAEVISIO
+   Aperçus encyclopédiques
+   ========================================== */
+
+#praevisio {
+    position: fixed;
+
+    z-index: 1500;
+
+    width: 380px;
+    max-width: calc(100vw - 24px);
+
+    box-sizing: border-box;
+
+    padding: 18px;
+
+    color: #e6d9cd;
+
+    background: linear-gradient(
+        145deg,
+        #281d32,
+        #19141e
+    );
+
+    border: 1px solid #80673e;
+    border-radius: 6px;
+
+    box-shadow: 0 8px 35px #000000a0;
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    animation: praevisio-reveal 0.18s ease;
+}
+
+#praevisio[hidden] {
+    display: none !important;
+}
+
+/* Corps de l'aperçu */
+
+.praevisio-content {
+    display: flow-root;
+}
+
+#praevisio-title {
+    margin: 0 0 10px;
+
+    color: #ead09a;
+
+    font-size: 21px;
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+}
+
+#praevisio-summary {
+    margin: 0;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    color: #e0d4c9;
+
+    overflow-wrap: anywhere;
+}
+
+/* Illustration */
+
+#praevisio-image {
+    float: right;
+
+    width: 110px;
+    height: 140px;
+
+    margin: 0 0 8px 14px;
+
+    object-fit: contain;
+
+    background: #100d13;
+
+    border: 1px solid #594735;
+    border-radius: 3px;
+}
+
+#praevisio-image[hidden] {
+    display: none !important;
+}
+
+/* Lien inférieur */
+
+#praevisio-link {
+    display: block;
+
+    clear: both;
+
+    margin-top: 15px;
+    padding-top: 10px;
+
+    border-top: 1px solid #554638;
+
+    font-size: 13px;
+
+    text-align: right;
+    text-decoration: none;
+
+    color: #c9a45c;
+}
+
+#praevisio-link:hover {
+    color: #f0dca4;
+    text-decoration: underline;
+}
+
+/* Animation */
+
+@keyframes praevisio-reveal {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #praevisio {
+        animation: none;
+    }
+}
+/* ==========================================
+   QVAERERE
+   Recherche encyclopédique
+   ========================================== */
+
+.search-container {
+    position: relative;
+
+    z-index: 100;
+}
+
+#wiki-search {
+    cursor: text;
+
+    color: #ead09a;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#wiki-search:focus {
+    outline: none;
+
+    border-color: #c9a45c;
+
+    box-shadow: 0 0 12px #c9a45c25;
+}
+
+#wiki-search-results {
+    position: absolute;
+
+    top: calc(100% + 6px);
+
+    right: 0;
+
+    width: 380px;
+
+    max-width: calc(100vw - 32px);
+
+    max-height: 420px;
+
+    overflow: auto;
+
+    box-sizing: border-box;
+
+    color: #ead09a;
+
+    background: #19141e;
+
+    border: 1px solid #80673e;
+    border-radius: 5px;
+
+    box-shadow: 0 8px 30px #000000a0;
+
+    z-index: 1200;
+}
+
+#wiki-search-results[hidden] {
+    display: none !important;
+}
+
+#wiki-search-status {
+    padding: 10px 14px;
+
+    margin: 0;
+
+    font-size: 12px;
+
+    color: #b7a89c;
+
+    border-bottom: 1px solid #554638;
+}
+
+#wiki-search-list {
+    list-style: none;
+
+    padding: 0;
+
+    margin: 0;
+}
+
+.wiki-search-item {
+    padding: 12px 15px;
+
+    cursor: pointer;
+
+    border-bottom: 1px solid #302638;
+
+    transition: background 0.15s ease;
+}
+
+.wiki-search-item:last-child {
+    border-bottom: none;
+}
+
+.wiki-search-item:hover,
+.wiki-search-item.selected {
+    background: #38244a;
+
+    box-shadow: inset 3px 0 #c9a45c;
+}
+
+.wiki-search-item strong {
+    display: block;
+
+    color: #ead09a;
+
+    font-size: 15px;
+
+    overflow-wrap: anywhere;
+}
+
+.wiki-search-item small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #b7a89c;
+
+    font-size: 11px;
+
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+
+    #wiki-search-results {
+        width: 100%;
+
+        max-width: 100%;
+
+        max-height: 50vh;
+    }
+
+}

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Mediatheca — Qvaestio Coronæ Maledictæ</title>
+
+    <style>
+
+        :root {
+            --background: #141116;
+            --panel: #1d1723;
+            --purple: #30203d;
+            --gold: #c9a45c;
+            --gold-light: #ead09a;
+            --border: #51443b;
+            --text: #e4d9c6;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: Georgia, serif;
+        }
+
+        header {
+            padding: 30px 5%;
+            border-bottom: 1px solid var(--border);
+            background: #1b1420;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        h1, h2 {
+            color: var(--gold-light);
+            font-weight: normal;
+        }
+
+        h1 {
+            letter-spacing: 5px;
+            margin: 10px 0;
+        }
+
+        .subtitle {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        a {
+            color: var(--gold-light);
+        }
+
+        main {
+            width: min(850px, 94%);
+            margin: 40px auto;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 5px;
+        }
+
+        .upload-zone {
+            display: block;
+            padding: 40px 20px;
+
+            border: 1px dashed var(--gold);
+            background: var(--purple);
+
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 25px;
+        }
+
+        .upload-zone:hover {
+            background: #3c294a;
+        }
+
+        .upload-symbol {
+            font-size: 50px;
+            color: var(--gold-light);
+        }
+
+        .file-info {
+            color: var(--gold);
+            font-size: 13px;
+            margin-top: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .preview {
+            display: block;
+            max-width: 100%;
+            max-height: 350px;
+            margin: 0 auto 25px;
+            border: 1px solid var(--border);
+        }
+
+        label {
+            display: block;
+            color: var(--gold-light);
+            margin: 18px 0 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: #141116;
+            color: var(--text);
+
+            border: 1px solid var(--border);
+            padding: 12px;
+
+            font: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        input:focus, textarea:focus {
+            outline: 1px solid var(--gold);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+
+            background: var(--gold);
+            color: #141116;
+            border: none;
+
+            font: bold 15px Georgia, serif;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: var(--gold-light);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: wait;
+        }
+
+        .visibility {
+            margin: 20px 0;
+            color: #d98b91;
+            border-left: 2px solid #d98b91;
+            padding-left: 12px;
+        }
+
+        #media-status {
+            margin-top: 20px;
+            overflow-wrap: anywhere;
+            line-height: 1.5;
+        }
+
+        .success {
+            color: #92bd8e;
+        }
+
+        .error {
+            color: #d98b91;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* Correction de la taille des miniatures */
+
+#inventory-grid {
+    grid-template-columns:
+        repeat(auto-fill, minmax(190px, 1fr));
+}
+
+.media-card {
+    min-width: 0;
+    max-width: 300px;
+}
+
+.media-thumbnail {
+    height: 170px;
+    overflow: hidden;
+}
+
+.media-thumbnail img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+}
+
+/* Fenêtre de modification */
+
+#media-editor {
+    width: min(550px, 90vw);
+    max-height: 90vh;
+
+    background: var(--panel);
+    color: var(--text);
+
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+
+    padding: 25px;
+
+    box-shadow: 0 0 50px #000000aa;
+}
+
+#media-editor::backdrop {
+    background: #000000b5;
+}
+
+#media-edit-cancel,
+.media-edit {
+    background: var(--purple);
+    color: var(--gold-light);
+
+    border: 1px solid var(--border);
+
+    letter-spacing: 0;
+    margin-top: 10px;
+}
+
+#media-edit-status {
+    color: #d98b91;
+    margin-top: 15px;
+}
+
+/* ==================================
+   PERMISSIONES
+   ================================== */
+
+#media-permissions {
+    width: min(550px, 90vw);
+    max-height: 85vh;
+
+    background: var(--panel);
+    color: var(--text);
+
+    padding: 25px;
+
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+}
+
+#media-permissions::backdrop {
+    background: #000000b5;
+}
+
+#media-access-visibility {
+    width: 100%;
+
+    background: var(--background);
+    color: var(--gold-light);
+
+    border: 1px solid var(--border);
+
+    padding: 12px;
+    font: inherit;
+}
+
+.permission-user {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    padding: 10px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.permission-user input {
+    width: auto;
+    accent-color: var(--gold);
+}
+
+#media-access-users {
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+#media-access-status {
+    margin-top: 15px;
+    color: var(--gold);
+}
+
+.media-permission-button {
+    background: var(--purple);
+    color: var(--gold-light);
+
+    border: 1px solid var(--border);
+
+    margin-top: 10px;
+    letter-spacing: 0;
+}
+
+    </style>
+
+
+<style>
+
+/* ==========================================
+   SVPPRESSIO
+   ========================================== */
+
+.media-delete {
+    color: #e29999 !important;
+
+    background: #351e28 !important;
+
+    border: 1px solid #925454 !important;
+
+    cursor: pointer;
+}
+
+.media-delete:hover {
+    background: #562832 !important;
+}
+
+.suppressio-dialog {
+    box-sizing: border-box;
+
+    width: 520px;
+    max-width: 94vw;
+    max-height: 90vh;
+
+    padding: 25px;
+
+    color: #e0d4c9;
+
+    background: #211820;
+
+    border: 1px solid #925454;
+    border-radius: 6px;
+
+    overflow: auto;
+}
+
+.suppressio-dialog::backdrop {
+    background: #08060cdb;
+
+    backdrop-filter: blur(4px);
+}
+
+.suppressio-dialog h2 {
+    color: #e29999;
+
+    letter-spacing: 3px;
+
+    margin-top: 0;
+}
+
+.suppressio-dialog h3 {
+    color: #ead09a;
+}
+
+.suppressio-dialog li {
+    margin: 8px 0;
+}
+
+.suppressio-dialog a {
+    color: #c9a45c;
+}
+
+.suppressio-warning {
+    color: #e29999 !important;
+}
+
+#suppressio-confirmation {
+    padding: 15px;
+
+    background: #351e28;
+
+    border: 1px solid #925454;
+    border-radius: 4px;
+}
+
+#suppressio-confirmation[hidden] {
+    display: none;
+}
+
+#suppressio-input {
+    box-sizing: border-box;
+
+    width: 100%;
+
+    background: #141017;
+
+    color: #ead09a;
+
+    border: 1px solid #925454;
+
+    padding: 10px;
+
+    margin-top: 10px;
+}
+
+.suppressio-actions {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.suppressio-actions button {
+    padding: 10px 15px;
+
+    border-radius: 3px;
+
+    cursor: pointer;
+}
+
+#suppressio-delete {
+    color: #f0c2c2;
+
+    background: #632c36;
+
+    border: 1px solid #b76161;
+}
+
+#suppressio-cancel {
+    color: #ead09a;
+
+    background: #201820;
+
+    border: 1px solid #80673e;
+}
+
+.suppressio-actions button:disabled {
+    opacity: 0.35;
+
+    cursor: not-allowed;
+}
+
+</style>
+</head>
+
+<body>
+
+    <header>
+
+        <div>
+
+            <div class="subtitle">
+                QVAESTIO CORONÆ MALEDICTÆ
+            </div>
+
+            <h1>MEDIATHECA</h1>
+
+        </div>
+
+        <a href="index.html">
+            ← Retour au wiki
+        </a>
+
+    </header>
+
+    <main>
+
+        <p id="access-status">
+            Vérification des autorisations...
+        </p>
+
+        <section class="panel"
+                 id="media-panel"
+                 hidden>
+
+            <h2>IMPORTATIO</h2>
+
+            <form id="media-form">
+
+                <label class="upload-zone"
+                       for="media-file">
+
+                    <div class="upload-symbol">✦</div>
+
+                    Sélectionner une illustration
+
+                    <div class="file-info"
+                         id="file-info">
+                        PNG · JPEG · WEBP — 10 Mo maximum
+                    </div>
+
+                </label>
+
+                <input type="file"
+                       id="media-file"
+                       accept="image/png,image/jpeg,image/webp"
+                       hidden>
+
+                <img id="media-preview"
+                     class="preview"
+                     alt="Prévisualisation"
+                     hidden>
+
+                <label for="media-title">
+                    Titre
+                </label>
+
+                <input type="text"
+                       id="media-title"
+                       maxlength="200"
+                       required>
+
+                <label for="media-description">
+                    Description
+                </label>
+
+                <textarea id="media-description"></textarea>
+
+                <label for="media-alt">
+                    Texte alternatif
+                </label>
+
+                <input type="text"
+                       id="media-alt"
+                       maxlength="500">
+
+                <div class="visibility">
+                    🔒 Visibilité initiale : SECRETA
+                </div>
+
+                <button type="submit"
+                        id="media-submit">
+                    IMPORTER LE MÉDIA
+                </button>
+
+                <div id="media-status"
+                     role="status"
+                     aria-live="polite"></div>
+
+            </form>
+
+<section id="inventory">
+
+    <h2>INVENTARIVM</h2>
+
+    <div class="inventory-toolbar">
+
+        <input type="search"
+               id="inventory-search"
+               placeholder="Rechercher un média...">
+
+        <select id="inventory-filter">
+
+            <option value="all">
+                Toutes les visibilités
+            </option>
+
+            <option value="publica">PUBLICA</option>
+            <option value="privata">PRIVATA</option>
+            <option value="secreta">SECRETA</option>
+
+        </select>
+
+    </div>
+
+    <p id="inventory-status"
+       aria-live="polite">
+        Chargement des médias...
+    </p>
+
+    <div id="inventory-grid"></div>
+
+    <div class="inventory-pagination">
+
+             <button type="button" id="inventory-prev">
+                ← Précédent
+             </button>
+
+             <span id="inventory-page">1</span>
+
+             <button type="button" id="inventory-next">
+                Suivant →
+             </button>
+
+          </div>
+
+        </section>
+
+        </section>
+
+    </main>
+
+    <dialog id="media-editor">
+
+    <h2>Modifier le média</h2>
+
+    <form id="media-edit-form">
+
+        <label for="edit-media-title">
+            Titre
+        </label>
+
+        <input type="text"
+               id="edit-media-title"
+               maxlength="200"
+               required>
+
+        <label for="edit-media-description">
+            Description
+        </label>
+
+        <textarea id="edit-media-description"></textarea>
+
+        <label for="edit-media-alt">
+            Texte alternatif
+        </label>
+
+        <input type="text"
+               id="edit-media-alt"
+               maxlength="500">
+
+        <div id="media-edit-status"
+             role="status"></div>
+
+        <button type="submit"
+                id="media-edit-save">
+            ENREGISTRER
+        </button>
+
+        <button type="button"
+                id="media-edit-cancel">
+            Annuler
+        </button>
+
+    </form>
+
+</dialog>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script defer src="js/config.js"></script>
+    <script defer src="js/supabase.js"></script>
+    <script defer src="js/media.js"></script>
+    <script defer src="js/media-picker.js"></script>
+    <script defer src="js/suppressio.js"></script>
+    <script defer src="js/inventarium.js"></script>
+    <script defer src="js/mediatheca.js"></script>
+
+</body>
+
+</html>

@@ -41,16 +41,15 @@ const WikiInfobox = {
 
         try {
 
-            const [template, data] = await Promise.all([
-                this.fetchJSON(
-                    "templates/" + article.type + ".json"
-                ),
-                this.fetchJSON(
-                    "data/infoboxes/" + article.id + ".json"
-                )
-            ]);
+            const template = await this.fetchJSON(
+               "templates/" +
+               encodeURIComponent(article.type) +
+               ".json"
+            );
 
-            if (!template || !data) return;
+            const data = article.infobox || {};
+
+            if (!template || !Object.keys(data).length) return;
 
             const header = document.createElement("div");
 
@@ -82,8 +81,30 @@ const WikiInfobox = {
 
                 const image = document.createElement("img");
 
-                image.src = data.image;
                 image.alt = data.title || article.title;
+
+if (
+    typeof data.image === "string" &&
+    data.image.startsWith("media:")
+) {
+
+    const mediaId = data.image.slice(6);
+
+    image.hidden = true;
+
+    WikiMedia.mount(image, mediaId).catch(error => {
+
+        console.warn("Illustration inaccessible :", error.message);
+
+        image.hidden = true;
+
+        figure.hidden = true;
+    });
+
+} else {
+
+    image.src = data.image;
+}
 
                 figure.append(image);
 

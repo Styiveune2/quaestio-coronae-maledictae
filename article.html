@@ -13,7 +13,20 @@
     <link rel="icon" href="assets/sceaux/armoiries.png">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/wiki.css">
+    <link rel="stylesheet" href="css/account.css">
 
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script defer src="js/config.js"></script>
+    <script defer src="js/supabase.js"></script>
+    <script defer src="js/media.js?v=5"></script>
+    <script defer src="js/lumen.js?v=1"></script>
+    <script defer src="js/media-picker.js"></script>
+    <script src="js/article-edit.js"></script>
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/account.js"></script>
+    <script defer src="js/repository.js"></script>
+    <script defer src="js/search.js"></script>
     <script defer
         src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js">
     </script>
@@ -25,6 +38,8 @@
     <script defer src="js/markdown.js"></script>
     <script defer src="js/infobox.js"></script>
     <script defer src="js/backlinks.js"></script>
+    <script defer src="js/praevisio.js"></script>
+    <script defer src="js/wiki.js"></script>
     <script defer src="js/wiki.js"></script>
 </head>
 
@@ -48,12 +63,37 @@
         </div>
     </a>
 
-    <div class="search-container">
-        <input type="search"
-               placeholder="Rechercher dans le wiki..."
-               aria-label="Rechercher dans le wiki"
-               disabled>
+    <div class="header-tools">
+
+    <div id="wiki-account"
+         class="wiki-account"
+         aria-label="Compte utilisateur"
+         aria-live="polite">
     </div>
+
+    <div class="search-container">
+
+    <input type="search"
+           id="wiki-search"
+           placeholder="Rechercher dans le wiki..."
+           aria-label="Rechercher dans le wiki"
+           autocomplete="off">
+
+    <div id="wiki-search-results" hidden>
+
+        <p id="wiki-search-status"
+           role="status"></p>
+
+        <ul id="wiki-search-list"
+            role="listbox"
+            aria-label="Articles correspondants">
+        </ul>
+
+    </div>
+
+</div>
+
+</div>
 
 </header>
 
@@ -130,6 +170,12 @@
                 <div id="article-breadcrumb"
                      class="article-breadcrumb">
                 </div>
+
+                <a id="article-edit-link"
+   class="article-edit-link"
+   hidden>
+    ✎ Modifier l'article
+</a>
 
                 <h2 id="article-title">
                     Chargement...

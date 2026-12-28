@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Porta Scriptorii — Qvaestio Coronæ Maledictæ</title>
+
+    <link rel="icon" href="assets/sceaux/armoiries.png">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script defer src="js/config.js"></script>
+    <script defer src="js/supabase.js"></script>
+    <script defer src="js/auth.js"></script>
+
+</head>
+
+<body class="auth-page">
+
+    <header class="auth-brand">
+
+        <img src="assets/sceaux/armoiries.png"
+             alt="Armoiries de Stéphanos">
+
+        <h1>QVAESTIO CORONÆ MALEDICTÆ</h1>
+
+        <p>Non potestas, sed amicitia.</p>
+
+    </header>
+
+    <main class="auth-card">
+
+        <div class="auth-heading">
+
+            <p class="auth-seal">
+                SVB SIGILLO STEPHANI
+            </p>
+
+            <h2>PORTA SCRIPTORII</h2>
+
+            <p>Portail des archives impériales</p>
+
+            <div class="auth-ornament">
+                ◆ ───── ✦ ───── ◆
+            </div>
+
+        </div>
+
+        <form id="login-form">
+
+            <label for="email">Identifiant</label>
+
+            <input id="email"
+                   type="email"
+                   autocomplete="username"
+                   placeholder="Adresse électronique"
+                   required>
+
+            <label for="password">
+                Clavis accessus
+            </label>
+
+            <input id="password"
+                   type="password"
+                   autocomplete="current-password"
+                   placeholder="Mot de passe personnel"
+                   required>
+
+            <button id="login-button" type="submit">
+                Accéder aux archives
+            </button>
+
+        </form>
+
+        <p class="auth-notice">
+            <button id="forgot-password" type="button">
+                Mot de passe oublié ?
+            </button>
+        </p>
+
+        <div id="auth-message"
+             role="status"
+             aria-live="polite">
+        </div>
+
+        <section id="connected-panel" hidden>
+
+            <h3 id="connected-name"></h3>
+
+            <p id="connected-role"></p>
+
+            <a href="index.html">
+                Accéder au wiki
+            </a>
+
+            <button id="logout-button">
+                Se déconnecter
+            </button>
+
+        </section>
+
+        <p class="auth-notice">
+            Accès réservé aux personnes autorisées.
+        </p>
+
+    </main>
+
+    <footer class="auth-footer">
+
+        <a href="index.html">
+            Retour à l'encyclopédie
+        </a>
+
+        <p>XXII DECEMBRIS MMXXVI</p>
+
+    </footer>
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            async () => {
+
+                const form =
+                    document.getElementById("login-form");
+
+                const message =
+                    document.getElementById("auth-message");
+
+                const button =
+                    document.getElementById("login-button");
+
+                const panel =
+                    document.getElementById("connected-panel");
+
+                async function refresh() {
+
+                    const profile =
+                        await WikiAuth.getProfile();
+
+                    form.hidden = Boolean(profile);
+                    panel.hidden = !profile;
+
+                    if (profile) {
+
+                        document.getElementById(
+                            "connected-name"
+                        ).textContent =
+                            "Salve, " + profile.display_name;
+
+                        document.getElementById(
+                            "connected-role"
+                        ).textContent =
+                            profile.role === "admin"
+                                ? "Primus Administrator"
+                                : "Lector Archivorum";
+                    }
+                }
+
+                form.addEventListener(
+                    "submit",
+                    async event => {
+
+                        event.preventDefault();
+
+                        button.disabled = true;
+
+                        message.textContent =
+                            "Vérification des accès...";
+
+                        message.className = "";
+
+                        try {
+
+                            await WikiAuth.login(
+
+                                document.getElementById(
+                                    "email"
+                                ).value,
+
+                                document.getElementById(
+                                    "password"
+                                ).value
+
+                            );
+
+                            const profile =
+                                await WikiAuth.getProfile();
+
+                            if (!profile) {
+
+                                await WikiAuth.logout();
+
+                                throw new Error(
+                                    "Profil indisponible"
+                                );
+                            }
+
+                            form.reset();
+
+                            message.textContent =
+                                "Accessus concessus";
+
+                            message.className = "success";
+
+                            await refresh();
+
+                        } catch (error) {
+
+                         console.error("Erreur de connexion :", error);
+
+                         message.textContent =
+                            "Accessus negatus — " + error.message;
+
+                        message.className = "error";
+
+                        } finally {
+
+                            button.disabled = false;
+                        }
+                    }
+                );
+
+                document.getElementById(
+                    "logout-button"
+                ).addEventListener(
+                    "click",
+                    async () => {
+
+                        try {
+
+                            await WikiAuth.logout();
+
+                            message.textContent =
+                                "Session terminée.";
+
+                            message.className = "";
+
+                            await refresh();
+
+                        } catch {
+
+                            message.textContent =
+                                "Déconnexion impossible.";
+
+                            message.className = "error";
+                        }
+                    }
+                );
+
+                document.getElementById(
+                  "forgot-password"
+                ).addEventListener("click", async () => {
+
+                const email = document.getElementById(
+                   "email"
+                ).value.trim();
+
+                 if (!email) {
+
+                 message.textContent =
+                      "Renseigne d'abord ton adresse électronique.";
+
+                message.className = "error";
+
+                return;
+                }
+
+    const { error } =
+        await WikiDB.auth.resetPasswordForEmail(
+            email,
+            {
+                redirectTo:
+                    new URL(
+                        "reset-password.html",
+                        window.location.href
+                    ).href
+            }
+        );
+
+    if (error) {
+
+        message.textContent = error.message;
+        message.className = "error";
+
+        return;
+    }
+
+    message.textContent =
+        "Si le compte existe, un email de réinitialisation a été envoyé.";
+
+    message.className = "success";
+});
+
+                await refresh();
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

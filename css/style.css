@@ -114,3 +114,235 @@ input, button {
     background: var(--purple);
     color: var(--gold-light);
 }
+.article-edit-link:not([hidden]) {
+    display: inline-block;
+
+    padding: 8px 14px;
+    margin: 12px 0;
+
+    background: #30203d;
+    color: #ead09a;
+
+    border: 1px solid #c9a45c;
+    border-radius: 3px;
+
+    text-decoration: none;
+}
+
+.article-edit-link:hover {
+    background: #463052;
+}
+/* ==================================
+   ILLUSTRATIONS ENCYCLOPEDIQUES
+   ================================== */
+
+.wiki-media {
+    display: block;
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 25px auto;
+    padding: 10px;
+
+    background: #1d1723;
+    border: 1px solid #51443b;
+
+    border-radius: 3px;
+
+    text-align: center;
+}
+
+.wiki-media img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 450px;
+
+    width: auto;
+    height: auto;
+
+    margin: auto;
+
+    object-fit: contain;
+}
+
+.wiki-media-caption {
+    display: block;
+
+    color: #b7a99a;
+    font-size: 13px;
+
+    margin-top: 10px;
+    line-height: 1.4;
+}
+
+.wiki-media[hidden],
+.wiki-media img[hidden] {
+    display: none !important;
+}
+/* ==================================
+   DISPOSITIO
+   Mise en page des illustrations
+   ================================== */
+
+.wiki-media {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+/* Dimensions */
+
+.wiki-media[data-size="small"] {
+    width: 180px;
+}
+
+.wiki-media[data-size="medium"] {
+    width: 320px;
+}
+
+.wiki-media[data-size="large"] {
+    width: 500px;
+}
+
+.wiki-media[data-size="full"] {
+    width: 100%;
+}
+
+.wiki-media img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Alignement */
+
+.wiki-media[data-align="left"] {
+    float: left;
+    margin: 10px 25px 20px 0;
+}
+
+.wiki-media[data-align="right"] {
+    float: right;
+    margin: 10px 0 20px 25px;
+}
+
+.wiki-media[data-align="center"],
+.wiki-media[data-size="full"] {
+    float: none;
+    margin: 25px auto;
+}
+
+#article-body::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* Adaptation sur mobile */
+
+@media (max-width: 720px) {
+
+    .wiki-media[data-align] {
+        float: none;
+        max-width: 100%;
+        margin: 20px auto;
+    }
+}
+.media-layout-dialog {
+    box-sizing: border-box;
+
+    width: min(460px, 94vw);
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 25px;
+
+    background: #1d1723;
+    color: #e4d9c6;
+
+    border: 1px solid #c9a45c;
+    border-radius: 5px;
+
+    font-family: Georgia, serif;
+}
+
+.media-layout-dialog::backdrop {
+    background: #000000bb;
+}
+
+.media-layout-dialog h2 {
+    color: #ead09a;
+    letter-spacing: 3px;
+}
+
+.media-layout-dialog label {
+    display: block;
+    margin: 15px 0 6px;
+    color: #ead09a;
+}
+
+.media-layout-dialog input,
+.media-layout-dialog select {
+    box-sizing: border-box;
+
+    width: 100%;
+    padding: 10px;
+
+    background: #141116;
+    color: #ead09a;
+
+    border: 1px solid #51443b;
+    font: inherit;
+}
+
+.media-layout-dialog .layout-preview {
+    display: block;
+
+    max-width: 100%;
+    max-height: 200px;
+
+    margin: 15px auto;
+
+    object-fit: contain;
+}
+
+.media-layout-dialog .layout-preview[hidden] {
+    display: none;
+}
+
+.media-layout-dialog button {
+    display: block;
+
+    width: 100%;
+
+    background: #30203d;
+    color: #ead09a;
+
+    border: 1px solid #c9a45c;
+
+    padding: 12px;
+    margin-top: 15px;
+
+    cursor: pointer;
+}
+/* Illustrations dans l'éditeur visuel */
+
+#editor-visual .visual-media {
+    cursor: pointer;
+    outline: 1px solid transparent;
+}
+
+#editor-visual .visual-media:hover {
+    outline: 1px solid #c9a45c;
+    outline-offset: 3px;
+}
+
+.media-layout-dialog [hidden] {
+    display: none !important;
+}
+
+#visual-media-remove {
+    color: #d98b91;
+    border-color: #d98b91;
+}

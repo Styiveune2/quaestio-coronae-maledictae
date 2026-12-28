@@ -11,6 +11,15 @@
     <link rel="icon" href="assets/sceaux/armoiries.png">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/wiki.css">
+    <link rel="stylesheet" href="css/account.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script defer src="js/config.js"></script>
+    <script defer src="js/supabase.js"></script>
+    <script defer src="js/search.js"></script>
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/account.js"></script>
 </head>
 
 <body>
@@ -30,12 +39,37 @@
         </div>
     </a>
 
-    <div class="search-container">
-        <input type="search"
-               placeholder="Rechercher dans le wiki..."
-               aria-label="Rechercher dans le wiki"
-               disabled>
+    <div class="header-tools">
+
+    <div id="wiki-account"
+         class="wiki-account"
+         aria-label="Compte utilisateur"
+         aria-live="polite">
     </div>
+
+    <div class="search-container">
+
+    <input type="search"
+           id="wiki-search"
+           placeholder="Rechercher dans le wiki..."
+           aria-label="Rechercher dans le wiki"
+           autocomplete="off">
+
+    <div id="wiki-search-results" hidden>
+
+        <p id="wiki-search-status"
+           role="status"></p>
+
+        <ul id="wiki-search-list"
+            role="listbox"
+            aria-label="Articles correspondants">
+        </ul>
+
+    </div>
+
+</div>
+
+</div>
 </header>
 
 <div class="wiki-layout">

@@ -1,4 +1,10 @@
 
+/* ==========================================
+   NEXUS RETROVERSI
+   Qvaestio Coronae Maledictae
+   v0.3.0
+   ========================================== */
+
 const WikiBacklinks = {
 
     extractTargets(source) {
@@ -6,66 +12,41 @@ const WikiBacklinks = {
         const pattern = /\[\[([^\[\]]+)\]\]/g;
 
         return Array.from(
-            source.matchAll(pattern),
+            String(source || "").matchAll(pattern),
             match => match[1].split("|")[0].trim()
         );
     },
 
-    async fetchText(path) {
-
-        try {
-
-            const response = await fetch(path);
-
-            if (!response.ok) return "";
-
-            return await response.text();
-
-        } catch {
-            return "";
-        }
-    },
-
     async find(article, articles) {
 
-        const results = await Promise.all(
+        return articles
 
-            articles
-                .filter(item => item.id !== article.id)
-                .map(async item => {
+            .filter(item => item.id !== article.id)
 
-                    const [markdown, infobox] =
-                        await Promise.all([
+            .filter(item => {
 
-                            this.fetchText(item.path),
+                const markdown = item.content || "";
 
-                            this.fetchText(
-                                "data/infoboxes/" +
-                                item.id + ".json"
-                            )
-                        ]);
+                const infobox = JSON.stringify(
+                    item.infobox || {}
+                );
 
-                    const targets = this.extractTargets(
-                        markdown + "\n" + infobox
-                    );
+                const targets = this.extractTargets(
+                    markdown + "\n" + infobox
+                );
 
-                    const matches = targets.some(target => {
+                return targets.some(target => {
 
-                        const linkedArticle =
-                            WikiMarkdown.findArticle(
-                                target,
-                                articles
-                            );
+                    const linkedArticle =
+                        WikiMarkdown.findArticle(
+                            target,
+                            articles
+                        );
 
-                        return linkedArticle?.id === article.id;
-                    });
+                    return linkedArticle?.id === article.id;
+                });
+            })
 
-                    return matches ? item : null;
-                })
-        );
-
-        return results
-            .filter(Boolean)
             .sort((a, b) =>
                 a.title.localeCompare(b.title, "fr")
             );
