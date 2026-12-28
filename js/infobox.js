@@ -28,6 +28,111 @@ const WikiInfobox = {
         return container.innerHTML;
     },
 
+    /* ==========================================
+   TABVLA LIBERA
+   Sections encyclopédiques personnalisées
+   ========================================== */
+
+hasValue(value) {
+
+    if (value === undefined || value === null) {
+
+        return false;
+    }
+
+    if (typeof value === "string") {
+
+        return value.trim() !== "";
+    }
+
+    if (Array.isArray(value)) {
+
+        return value.some(item =>
+            this.hasValue(item)
+        );
+    }
+
+    return typeof value === "number" ||
+           typeof value === "boolean";
+},
+
+getSections(data, template) {
+
+    /* Infobox personnalisée */
+
+    if (data.mode === "custom") {
+
+        if (!Array.isArray(data.sections)) {
+
+            return [];
+        }
+
+        return data.sections
+
+            .filter(section =>
+                section &&
+                typeof section.label === "string" &&
+                Array.isArray(section.fields)
+            )
+
+            .map(section => ({
+
+                title: section.label.trim(),
+
+                fields: section.fields
+
+                    .filter(field =>
+                        field &&
+                        typeof field.label === "string" &&
+                        field.label.trim() !== "" &&
+                        this.hasValue(field.value)
+                    )
+
+                    .map(field => ({
+
+                        label: field.label.trim(),
+
+                        value: field.value
+
+                    }))
+            }))
+
+            .filter(section =>
+                section.title !== "" &&
+                section.fields.length > 0
+            );
+    }
+
+    /* Infobox traditionnelle */
+
+    return (template?.sections || [])
+
+        .map(section => ({
+
+            title: section.title,
+
+            fields: Object.entries(
+                section.fields || {}
+            )
+
+                .filter(([key]) =>
+                    this.hasValue(data.fields?.[key])
+                )
+
+                .map(([key, label]) => ({
+
+                    label: label,
+
+                    value: data.fields[key]
+
+                }))
+
+        }))
+
+        .filter(section =>
+            section.fields.length > 0
+        );
+},
     async render(article, articles) {
 
         const container = document.getElementById(
@@ -41,15 +146,26 @@ const WikiInfobox = {
 
         try {
 
-            const template = await this.fetchJSON(
-               "templates/" +
-               encodeURIComponent(article.type) +
-               ".json"
-            );
-
             const data = article.infobox || {};
 
-            if (!template || !Object.keys(data).length) return;
+if (!Object.keys(data).length) return;
+
+const custom = data.mode === "custom";
+
+let template = null;
+
+if (!custom) {
+
+    template = await this.fetchJSON(
+        "templates/" +
+        encodeURIComponent(article.type) +
+        ".json"
+    );
+
+    if (!template) return;
+}
+
+const sections = this.getSections(data, template);
 
             const header = document.createElement("div");
 
@@ -170,53 +286,47 @@ if (
                 });
             }
 
-            for (const section of template.sections || []) {
+            /* ==========================================
+   AFFICHAGE DES SECTIONS
+   ========================================== */
 
-                const fields = Object.entries(
-                    section.fields
-                ).filter(([key]) => {
+for (const section of sections) {
 
-                    const value = data.fields?.[key];
+    this.addSection(
+        container,
+        section.title
+    );
 
-                    return value !== undefined &&
-                        value !== null &&
-                        value !== "" &&
-                        !(Array.isArray(value) &&
-                            value.length === 0);
-                });
+    const table = document.createElement("table");
 
-                if (!fields.length) continue;
+    table.className = "infobox-table";
 
-                this.addSection(container, section.title);
+    for (const field of section.fields) {
 
-                const table = document.createElement("table");
+        const row = document.createElement("tr");
 
-                table.className = "infobox-table";
+        const heading = document.createElement("th");
 
-                for (const [key, label] of fields) {
+        heading.textContent = field.label;
 
-                    const row = document.createElement("tr");
+        heading.scope = "row";
 
-                    const heading = document.createElement("th");
+        const value = document.createElement("td");
 
-                    heading.textContent = label;
-                    heading.scope = "row";
+        value.innerHTML = this.renderValue(
+            field.value,
+            articles
+        );
 
-                    const value = document.createElement("td");
+        row.append(heading, value);
 
-                    value.innerHTML = this.renderValue(
-                        data.fields[key],
-                        articles
-                    );
+        table.append(row);
+    }
 
-                    row.append(heading, value);
-                    table.append(row);
-                }
+       container.append(table);
+}
 
-                container.append(table);
-            }
-
-            container.hidden = false;
+        container.hidden = false;
 
         } catch (error) {
 

@@ -1596,3 +1596,83 @@ a.portal:focus-visible {
     background: #3a2846;
     border-color: #e6c27a;
 }
+/* ==========================================
+   TABVLA LIBERA
+   ========================================== */
+
+.infobox-custom-tools {
+    margin: 18px 0;
+}
+
+.custom-infobox-sections {
+    display: grid;
+    gap: 18px;
+    margin: 15px 0;
+}
+
+.custom-infobox-section {
+    background: #211927;
+    border: 1px solid #66503a;
+    border-radius: 5px;
+    padding: 15px;
+}
+
+.custom-section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.custom-section-title {
+    flex: 1;
+    min-width: 150px;
+    font-weight: bold;
+    color: #ead09a;
+}
+
+.custom-infobox-fields {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.custom-infobox-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr)
+                           minmax(0, 1.5fr)
+                           auto;
+    align-items: start;
+    gap: 8px;
+    padding: 10px;
+    background: #17131b;
+    border: 1px solid #483c50;
+    border-radius: 3px;
+}
+
+.custom-field-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.custom-field-actions button {
+    padding: 6px 9px;
+}
+
+.custom-danger {
+    color: #e7a0a0 !important;
+    border-color: #895555 !important;
+}
+
+.custom-danger:hover {
+    background: #48232d !important;
+}
+
+@media (max-width: 700px) {
+
+    .custom-infobox-field {
+        grid-template-columns: 1fr;
+    }
+
+}
