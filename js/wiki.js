@@ -21,6 +21,9 @@ const Wiki = {
             } else if (params.has("random")) {
                 this.openRandomArticle();
 
+            } else if (params.has("portal")) {
+                this.renderPortal(params.get("portal"));
+
             } else if (params.has("category")) {
                 this.renderIndex(params.get("category"));
 
@@ -183,11 +186,109 @@ const Wiki = {
         container.hidden = false;
     },
 
-    renderIndex(category = null) {
+    /* ==========================================
+   PORTAE ENCYCLOPAEDICAE
+   Portails encyclopédiques
+   ========================================== */
 
-        const title = category
-            ? "Catégorie : " + category
-            : "Index des articles";
+renderPortal(id) {
+
+    const portals = {
+
+        univers: {
+
+            title: "Univers et histoire",
+
+            matches: article =>
+                article.universe === "in-universo"
+
+        },
+
+        quete: {
+
+            title: "Déroulement de la quête",
+
+            matches: article =>
+                article.categories.includes(
+                    "Déroulement de la quête"
+                )
+
+        },
+
+        fragments: {
+
+            title: "Fragments mémoriels",
+
+            matches: article =>
+                article.categories.includes(
+                    "Fragments mémoriels"
+                )
+
+        },
+
+        archives: {
+
+            title: "Archives documentaires",
+
+            matches: article =>
+                article.type === "document" ||
+                article.categories.includes(
+                    "Archives documentaires"
+                )
+
+        },
+
+        developpement: {
+
+            title: "Conception et développement",
+
+            matches: article =>
+                article.categories.includes(
+                    "Développement"
+                ) ||
+                article.categories.includes(
+                    "Conception et développement"
+                )
+
+        },
+
+        memoria: {
+
+            title: "Mémoire de la quête",
+
+            matches: article =>
+                article.categories.some(category =>
+                    [
+                        "Mémoire de la quête",
+                        "Participants",
+                        "Souvenirs et anecdotes",
+                        "Galerie artistique",
+                        "La journée du 22 décembre"
+
+                    ].includes(category)
+                )
+
+        }
+
+    };
+
+    if (!Object.hasOwn(portals, id)) {
+
+        this.renderIndex();
+
+        return;
+    }
+
+    this.renderIndex(null, portals[id]);
+
+},
+    renderIndex(category = null, portal = null) {
+
+        const title = portal
+            ? "Portail : " + portal.title
+            : category
+                ? "Catégorie : " + category
+                : "Index des articles";
 
         document.title =
             title + " — Qvaestio Coronæ Maledictæ";
@@ -201,8 +302,17 @@ const Wiki = {
 
         const articles = this.articles
             .filter(article =>
-                !category ||
-                article.categories?.includes(category)
+                (
+    !category ||
+    article.categories?.includes(category)
+) &&
+(
+    !portal ||
+    (
+        article.status === "published" &&
+        portal.matches(article)
+    )
+)
             )
             .sort((a, b) =>
                 a.title.localeCompare(b.title, "fr")
