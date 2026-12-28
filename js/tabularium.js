@@ -396,6 +396,30 @@ window.WikiTabularium = {
 
         }
 
+/* Permissions individuelles */
+
+if (article.visibility === "privata") {
+
+    const permissions =
+        document.createElement("button");
+
+    permissions.type = "button";
+
+    permissions.className =
+        "tabularium-button";
+
+    permissions.textContent = "Permissions";
+
+    permissions.onclick = () => {
+
+        WikiAccessus.open(article);
+
+    };
+
+    actions.appendChild(permissions);
+
+}
+
         /* Archivage et restauration */
 
         const archive = document.createElement("button");

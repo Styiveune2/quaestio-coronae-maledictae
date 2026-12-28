@@ -17,6 +17,7 @@
 
     <script defer src="js/config.js"></script>
     <script defer src="js/supabase.js"></script>
+    <script defer src="js/search.js"></script>
     <script defer src="js/auth.js"></script>
     <script defer src="js/account.js"></script>
 </head>
@@ -47,11 +48,26 @@
     </div>
 
     <div class="search-container">
-        <input type="search"
-               placeholder="Rechercher dans le wiki..."
-               aria-label="Rechercher dans le wiki"
-               disabled>
+
+    <input type="search"
+           id="wiki-search"
+           placeholder="Rechercher dans le wiki..."
+           aria-label="Rechercher dans le wiki"
+           autocomplete="off">
+
+    <div id="wiki-search-results" hidden>
+
+        <p id="wiki-search-status"
+           role="status"></p>
+
+        <ul id="wiki-search-list"
+            role="listbox"
+            aria-label="Articles correspondants">
+        </ul>
+
     </div>
+
+</div>
 
 </div>
 </header>

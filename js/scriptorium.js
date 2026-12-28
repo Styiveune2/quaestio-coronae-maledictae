@@ -50,6 +50,7 @@ const Scriptorium = {
                 });
 
             await this.loadStatistics();
+            await WikiCivitas.init();
 
         } catch (error) {
 

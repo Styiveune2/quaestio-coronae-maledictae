@@ -24,6 +24,7 @@
     <script defer src="js/auth.js"></script>
     <script defer src="js/repository.js"></script>
     <script defer src="js/account.js"></script>
+    <script defer src="js/civitas.js"></script>
     <script defer src="js/tabularium.js"></script>
     <script defer src="js/scriptorium.js"></script>
 
@@ -251,6 +252,155 @@
 
 </style>
 
+<style>
+
+/* ==========================================
+   CIVITAS
+   ========================================== */
+
+#civitas {
+    margin-top: 40px;
+}
+
+#civitas-message {
+    color: #b7a89c;
+
+    font-size: 13px;
+}
+
+.civitas-card {
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 16px;
+
+    margin: 10px 0;
+
+    background: #211a27;
+
+    border: 1px solid #554638;
+    border-radius: 4px;
+}
+
+.civitas-card > div {
+    flex: 1;
+
+    min-width: 180px;
+}
+
+.civitas-card h3 {
+    color: #ead09a;
+
+    margin: 0;
+}
+
+.civitas-card p {
+    color: #b7a89c;
+
+    margin: 5px 0 0;
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   ACCESSVS
+   ========================================== */
+
+.accessus-dialog {
+    box-sizing: border-box;
+
+    width: 580px;
+
+    max-width: 94vw;
+    max-height: 90vh;
+
+    overflow: auto;
+
+    padding: 25px;
+
+    color: #e0d4c9;
+
+    background: #211a27;
+
+    border: 1px solid #80673e;
+    border-radius: 5px;
+}
+
+.accessus-dialog::backdrop {
+    background: #08060cdd;
+
+    backdrop-filter: blur(4px);
+}
+
+.accessus-dialog h2 {
+    color: #c9a45c;
+
+    letter-spacing: 3px;
+
+    margin-top: 0;
+}
+
+.accessus-reader {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 12px;
+
+    margin: 8px 0;
+
+    background: #19141e;
+
+    border: 1px solid #594735;
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
+.accessus-reader strong,
+.accessus-reader small {
+    display: block;
+
+    overflow-wrap: anywhere;
+}
+
+.accessus-reader small {
+    margin-top: 4px;
+
+    color: #b7a89c;
+}
+
+.accessus-reader input {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    accent-color: #b18bd3;
+}
+
+.accessus-administrator {
+    color: #c9a45c;
+
+    font-style: italic;
+    font-size: 13px;
+}
+
+.accessus-dialog button:disabled {
+    opacity: 0.4;
+}
+
+</style>
+
 </head>
 
 <body>
@@ -409,6 +559,25 @@
 
             </div>
 
+            <section id="civitas">
+
+    <div class="tabularium-header">
+
+        <h2>CIVITAS — Registre des lecteurs</h2>
+
+        <button type="button"
+                id="civitas-refresh"
+                class="tabularium-button">
+            Actualiser
+        </button>
+
+    </div>
+
+    <p id="civitas-message"></p>
+
+    <div id="civitas-list"></div>
+
+</section>
             <section id="tabularium">
 
     <div class="tabularium-header">

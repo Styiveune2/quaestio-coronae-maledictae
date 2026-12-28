@@ -1397,3 +1397,139 @@ img.lumen-enabled:focus-visible {
         animation: none;
     }
 }
+/* ==========================================
+   QVAERERE
+   Recherche encyclopédique
+   ========================================== */
+
+.search-container {
+    position: relative;
+
+    z-index: 100;
+}
+
+#wiki-search {
+    cursor: text;
+
+    color: #ead09a;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#wiki-search:focus {
+    outline: none;
+
+    border-color: #c9a45c;
+
+    box-shadow: 0 0 12px #c9a45c25;
+}
+
+#wiki-search-results {
+    position: absolute;
+
+    top: calc(100% + 6px);
+
+    right: 0;
+
+    width: 380px;
+
+    max-width: calc(100vw - 32px);
+
+    max-height: 420px;
+
+    overflow: auto;
+
+    box-sizing: border-box;
+
+    color: #ead09a;
+
+    background: #19141e;
+
+    border: 1px solid #80673e;
+    border-radius: 5px;
+
+    box-shadow: 0 8px 30px #000000a0;
+
+    z-index: 1200;
+}
+
+#wiki-search-results[hidden] {
+    display: none !important;
+}
+
+#wiki-search-status {
+    padding: 10px 14px;
+
+    margin: 0;
+
+    font-size: 12px;
+
+    color: #b7a89c;
+
+    border-bottom: 1px solid #554638;
+}
+
+#wiki-search-list {
+    list-style: none;
+
+    padding: 0;
+
+    margin: 0;
+}
+
+.wiki-search-item {
+    padding: 12px 15px;
+
+    cursor: pointer;
+
+    border-bottom: 1px solid #302638;
+
+    transition: background 0.15s ease;
+}
+
+.wiki-search-item:last-child {
+    border-bottom: none;
+}
+
+.wiki-search-item:hover,
+.wiki-search-item.selected {
+    background: #38244a;
+
+    box-shadow: inset 3px 0 #c9a45c;
+}
+
+.wiki-search-item strong {
+    display: block;
+
+    color: #ead09a;
+
+    font-size: 15px;
+
+    overflow-wrap: anywhere;
+}
+
+.wiki-search-item small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #b7a89c;
+
+    font-size: 11px;
+
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+
+    #wiki-search-results {
+        width: 100%;
+
+        max-width: 100%;
+
+        max-height: 50vh;
+    }
+
+}
