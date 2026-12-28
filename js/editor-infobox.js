@@ -9,6 +9,8 @@ const WikiInfoboxEditor = {
     type: null,
     template: null,
 
+    mode: "standard",
+
     templates: new Map(),
     drafts: new Map(),
 
@@ -197,6 +199,10 @@ const WikiInfoboxEditor = {
         this.type = type;
         this.template = null;
 
+        this.mode = "standard";
+
+        this.field("infobox-customize").hidden = true;
+
         this.enabled = false;
         this.loading = true;
 
@@ -313,6 +319,18 @@ const WikiInfoboxEditor = {
             this.field("infobox-dynamic-fields");
 
         container.replaceChildren();
+        this.mode = "standard";
+
+        const customize =
+            this.field("infobox-customize");
+
+        customize.hidden = false;
+
+        customize.onclick = () => {
+
+        this.customizeTemplate();
+
+        };
 
         this.template.sections.forEach(section => {
 
@@ -364,6 +382,383 @@ const WikiInfoboxEditor = {
        FONCTIONS ET TITULATURES
        ====================================== */
 
+    /* ==========================================
+   TABVLA LIBERA
+   Editeur d'infobox personnalisé
+   ========================================== */
+
+customizeTemplate() {
+
+    if (!this.template) return;
+
+    const data = this.collectFields();
+
+    const sections = this.template.sections.map(section => ({
+
+        label: section.title,
+
+        fields: Object.entries(
+            section.fields || {}
+        ).map(([key, label]) => ({
+
+            label: label,
+
+            value: data.fields[key] || ""
+
+        }))
+
+    }));
+
+    this.renderCustomFields(sections);
+
+    this.changed();
+
+},
+
+readCustomSections() {
+
+    const container =
+        this.field("infobox-dynamic-fields");
+
+    return Array.from(
+
+        container.querySelectorAll(
+            ".custom-infobox-section"
+        )
+
+    ).map(section => ({
+
+        label: section.querySelector(
+            ".custom-section-title"
+        ).value.trim(),
+
+        fields: Array.from(
+
+            section.querySelectorAll(
+                ".custom-infobox-field"
+            )
+
+        ).map(field => {
+
+            const text = field.querySelector(
+                ".custom-field-value"
+            ).value.trim();
+
+            const value = text.includes("\n")
+
+                ? text.split("\n")
+                    .map(line => line.trim())
+                    .filter(Boolean)
+
+                : text;
+
+            return {
+
+                label: field.querySelector(
+                    ".custom-field-label"
+                ).value.trim(),
+
+                value: value
+
+            };
+
+        })
+
+    }));
+
+},
+
+renderCustomFields(sections = []) {
+
+    this.mode = "custom";
+
+    this.field("infobox-customize").hidden = true;
+
+    const container =
+        this.field("infobox-dynamic-fields");
+
+    container.replaceChildren();
+
+    const list = document.createElement("div");
+
+    list.className = "custom-infobox-sections";
+
+    const button = (label, action, className = "") => {
+
+        const element =
+            document.createElement("button");
+
+        element.type = "button";
+
+        element.className =
+            "editor-button " + className;
+
+        element.textContent = label;
+
+        element.onclick = action;
+
+        return element;
+
+    };
+
+    const move = (element, direction) => {
+
+        const parent = element.parentElement;
+
+        if (direction === -1) {
+
+            const previous =
+                element.previousElementSibling;
+
+            if (!previous) return;
+
+            parent.insertBefore(
+                element,
+                previous
+            );
+
+        } else {
+
+            const next =
+                element.nextElementSibling;
+
+            if (!next) return;
+
+            parent.insertBefore(
+                next,
+                element
+            );
+
+        }
+
+        this.changed();
+
+    };
+
+    const addSection = (section = {}) => {
+
+        const card =
+            document.createElement("section");
+
+        card.className =
+            "custom-infobox-section";
+
+        const header =
+            document.createElement("div");
+
+        header.className =
+            "custom-section-header";
+
+        const title =
+            document.createElement("input");
+
+        title.type = "text";
+
+        title.className =
+            "custom-section-title";
+
+        title.placeholder =
+            "Nom de la rubrique";
+
+        title.setAttribute(
+            "aria-label",
+            "Nom de la rubrique"
+        );
+
+        title.value = section.label || "";
+
+        header.append(
+
+            title,
+
+            button("↑", () => move(card, -1)),
+
+            button("↓", () => move(card, 1)),
+
+            button("Supprimer", () => {
+
+                if (!window.confirm(
+                    "Supprimer cette rubrique " +
+                    "et tous ses champs ?"
+                )) return;
+
+                card.remove();
+
+                this.changed();
+
+            }, "custom-danger")
+
+        );
+
+        const fields =
+            document.createElement("div");
+
+        fields.className =
+            "custom-infobox-fields";
+
+        const addField = (field = {}) => {
+
+            const row =
+                document.createElement("div");
+
+            row.className =
+                "custom-infobox-field";
+
+            const label =
+                document.createElement("input");
+
+            label.type = "text";
+
+            label.className =
+                "custom-field-label";
+
+            label.placeholder =
+                "Intitulé";
+
+            label.setAttribute(
+                "aria-label",
+                "Intitulé du champ"
+            );
+
+            label.value = field.label || "";
+
+            const value =
+                document.createElement("textarea");
+
+            value.className =
+                "custom-field-value";
+
+            value.rows = 2;
+
+            value.placeholder =
+                "Valeur du champ";
+
+            value.setAttribute(
+                "aria-label",
+                "Valeur du champ"
+            );
+
+            value.value =
+                Array.isArray(field.value)
+
+                    ? field.value.join("\n")
+
+                    : field.value ?? "";
+
+            const actions =
+                document.createElement("div");
+
+            actions.className =
+                "custom-field-actions";
+
+            actions.append(
+
+                button("↑", () => move(row, -1)),
+
+                button("↓", () => move(row, 1)),
+
+                button("×", () => {
+
+                    if (
+                        (label.value.trim() ||
+                         value.value.trim()) &&
+
+                        !window.confirm(
+                            "Supprimer ce champ ?"
+                        )
+                    ) return;
+
+                    row.remove();
+
+                    this.changed();
+
+                }, "custom-danger")
+
+            );
+
+            row.append(
+
+                label,
+
+                value,
+
+                actions
+
+            );
+
+            fields.append(row);
+
+        };
+
+        card.append(
+
+            header,
+
+            fields,
+
+            button("+ Ajouter un champ", () => {
+
+                addField();
+
+                this.changed();
+
+            })
+
+        );
+
+        if (Array.isArray(section.fields)) {
+
+            section.fields.forEach(addField);
+
+        }
+
+        list.append(card);
+
+    };
+
+    const notice =
+        document.createElement("p");
+
+    notice.className = "muted";
+
+    notice.textContent =
+        "Mode personnalisé — les modifications " +
+        "s'appliquent uniquement à cet article.";
+
+    container.append(
+
+        notice,
+
+        list,
+
+        button("+ Ajouter une rubrique", () => {
+
+            addSection({
+
+                label: "",
+
+                fields: [
+                    {
+                        label: "",
+                        value: ""
+                    }
+                ]
+
+            });
+
+            this.changed();
+
+        })
+
+    );
+
+    if (Array.isArray(sections)) {
+
+        sections.forEach(addSection);
+
+    }
+
+},
     addOffice() {
 
         this.readOffices();
@@ -686,7 +1081,21 @@ const WikiInfoboxEditor = {
 
             offices: offices,
 
-            fields: fields
+fields: fields,
+
+...(this.mode === "custom"
+
+    ? {
+
+        mode: "custom",
+
+        sections: this.readCustomSections()
+
+    }
+
+    : {}
+
+)
 
         };
 
@@ -714,6 +1123,38 @@ const WikiInfoboxEditor = {
         }
 
         const data = this.collectFields();
+        if (data.mode === "custom") {
+
+    for (const section of data.sections) {
+
+        const filledFields =
+            section.fields.filter(field =>
+
+                WikiInfobox.hasValue(field.value)
+
+            );
+
+        if (filledFields.length && !section.label) {
+
+            throw new Error(
+                "Chaque rubrique contenant " +
+                "des informations doit avoir un nom."
+            );
+        }
+
+        if (filledFields.some(
+            field => !field.label
+        )) {
+
+            throw new Error(
+                "Chaque champ renseigné doit " +
+                "posséder un intitulé."
+            );
+        }
+
+    }
+
+}
 
         if (!data.title) {
 
@@ -745,6 +1186,18 @@ const WikiInfoboxEditor = {
        ====================================== */
 
     populate(data) {
+
+        if (data.mode === "custom") {
+
+    this.renderCustomFields(
+        data.sections || []
+    );
+
+} else if (this.mode === "custom" && this.template) {
+
+    this.renderFields();
+
+}
 
         this.field("infobox-title").value =
             data.title || "";
