@@ -314,19 +314,43 @@ for (const section of sections) {
         const value = document.createElement("td");
 
         value.innerHTML = this.renderValue(
-            field.value,
-            articles
-        );
+    field.value,
+    articles
+);
 
-        row.append(heading, value);
+const containsMedia = value.querySelector(
+    "[data-wiki-media]"
+);
 
-        table.append(row);
+if (containsMedia) {
+
+    value.colSpan = 2;
+
+    value.classList.add("infobox-media-cell");
+
+    const label = document.createElement("div");
+
+    label.className = "infobox-media-label";
+    label.textContent = field.label;
+
+    value.prepend(label);
+
+    row.append(value);
+
+} else {
+
+    row.append(heading, value);
+
+}
+
+table.append(row);
     }
 
        container.append(table);
 }
 
         container.hidden = false;
+        WikiMedia.hydrate(container);
 
         } catch (error) {
 
