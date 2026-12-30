@@ -231,32 +231,31 @@ const WikiInfoboxEditor = {
 
         WikiMediaPicker.refreshInfobox();
 
-        if (type === "libre") {
-
-            this.field("infobox-description")
-                .textContent =
-                    "Les articles libres ne possèdent " +
-                    "pas de modèle d'infobox prédéfini.";
-
-            this.loading = false;
-
-            return;
-
-        }
-
         this.field("infobox-description")
             .textContent = "Chargement du modèle...";
 
         try {
 
-            const template =
-                await this.loadTemplate(type);
+           const template = type === "libre"
+               ? {
+                   label: "Infobox personnalisée",
+                   sections: []
+                }
+                : await this.loadTemplate(type);
 
             if (request !== this.requestId) return;
 
             this.template = template;
 
-            this.renderFields();
+if (type === "libre") {
+
+    this.renderCustomFields([]);
+
+} else {
+
+    this.renderFields();
+
+}
 
             this.field("infobox-offices-section")
                 .hidden = type !== "personnage";
@@ -676,15 +675,77 @@ renderCustomFields(sections = []) {
 
             );
 
+const mediaActions = document.createElement("div");
+
+mediaActions.className = "custom-field-media-actions";
+
+mediaActions.append(
+
+    button("🖼 Illustration", () => {
+
+        WikiMediaPicker.open((reference, media) => {
+
+            if (!row.isConnected) return;
+
+            const id = reference.slice(6);
+
+            const caption = window.prompt(
+                "Légende de l'illustration :",
+                media.title || ""
+            );
+
+            if (caption === null) return;
+
+            if (/[\[\]|\r\n]/.test(caption)) {
+
+                alert("La légende contient des caractères invalides.");
+
+                return;
+            }
+
+            value.value =
+                `[[Media:${id}|${caption}|center|full]]`;
+
+            this.changed();
+
+        });
+
+    })
+
+);
+
+mediaActions.append(
+
+    button("▦ Galerie", () => {
+
+        const initial =
+            WikiGalleryEditor.parse(value.value) || [];
+
+        WikiGalleryEditor.open((syntax) => {
+
+            if (!row.isConnected) return;
+
+            value.value = syntax;
+
+            this.changed();
+
+        }, initial);
+
+    })
+
+);
+
             row.append(
 
-                label,
+    label,
 
-                value,
+    value,
 
-                actions
+    mediaActions,
 
-            );
+    actions
+
+);
 
             fields.append(row);
 
@@ -1187,7 +1248,7 @@ fields: fields,
 
     populate(data) {
 
-        if (data.mode === "custom") {
+         if (data.mode === "custom" || this.type === "libre") {
 
     this.renderCustomFields(
         data.sections || []

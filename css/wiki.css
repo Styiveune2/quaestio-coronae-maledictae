@@ -1676,3 +1676,48 @@ a.portal:focus-visible {
     }
 
 }
+/* ==========================================
+   TABVLA ILLVSTRATA
+   ========================================== */
+
+.infobox-media-cell {
+    padding: 12px;
+    text-align: center;
+}
+
+.infobox-media-label {
+    color: var(--gold);
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.infobox-media-cell .wiki-media {
+    display: block;
+    float: none !important;
+    width: 100% !important;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.infobox-media-cell img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+.infobox-media-cell .wiki-media-caption {
+    font-size: 12px;
+    margin-top: 6px;
+}
+.custom-field-media-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    grid-column: 1 / -1;
+    margin: 4px 0;
+}
+
+.custom-field-media-actions button {
+    font-size: 13px;
+}
