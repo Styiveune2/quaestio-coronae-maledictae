@@ -281,7 +281,54 @@ if (
 
                         </div>
                     `;
+/* Champs personnalisés de la fonction */
 
+if (Array.isArray(office.extraFields)) {
+
+    const fields = office.extraFields.filter(field =>
+
+        field &&
+        typeof field.label === "string" &&
+        field.label.trim() !== "" &&
+        this.hasValue(field.value)
+
+    );
+
+    if (fields.length) {
+
+        const table = document.createElement("table");
+
+        table.className =
+            "infobox-table infobox-office-extra-table";
+
+        for (const field of fields) {
+
+            const row = document.createElement("tr");
+
+            const heading = document.createElement("th");
+
+            heading.scope = "row";
+
+            heading.textContent = field.label;
+
+            const value = document.createElement("td");
+
+            value.innerHTML = this.renderValue(
+                field.value,
+                articles
+            );
+
+            row.append(heading, value);
+
+            table.append(row);
+
+        }
+
+        block.append(table);
+
+    }
+
+}
                     container.append(block);
                 });
             }

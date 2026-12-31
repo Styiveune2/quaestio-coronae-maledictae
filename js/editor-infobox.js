@@ -839,30 +839,204 @@ mediaActions.append(
 
     },
 
-    readOffices() {
+/* ==========================================
+   TABVLA DIGNITATVM
+   Personnalisation des fonctions
+   ========================================== */
 
-        this.offices = Array.from(
+renderOfficeExtraFields(card, office) {
 
-            this.field("infobox-offices")
-                .querySelectorAll(".infobox-office-card")
+    const section = document.createElement("section");
 
-        ).map(card => {
+    section.className = "office-extra-section";
 
-            const office = {};
+    const heading = document.createElement("h4");
 
-            card.querySelectorAll("[data-office-field]")
-                .forEach(input => {
+    heading.textContent = "Champs personnalisés";
 
-                    office[input.dataset.officeField] =
-                        input.value;
+    const list = document.createElement("div");
 
-                });
+    list.className = "office-extra-fields";
 
-            return office;
+    const createButton = (text, action, label = text) => {
 
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "editor-button";
+        button.textContent = text;
+        button.title = label;
+
+        button.setAttribute("aria-label", label);
+
+        button.onclick = action;
+
+        return button;
+
+    };
+
+    const addField = (field = {}) => {
+
+        const row = document.createElement("div");
+
+        row.className = "office-extra-field";
+
+        const label = document.createElement("input");
+
+        label.type = "text";
+        label.className = "office-extra-label";
+        label.placeholder = "Intitulé";
+        label.value = field.label || "";
+
+        label.setAttribute(
+            "aria-label",
+            "Intitulé du champ personnalisé"
+        );
+
+        const value = document.createElement("input");
+
+        value.type = "text";
+        value.className = "office-extra-value";
+        value.placeholder = "Valeur";
+        value.value = field.value || "";
+
+        value.setAttribute(
+            "aria-label",
+            "Valeur du champ personnalisé"
+        );
+
+        label.addEventListener("input", () => {
+            this.changed();
         });
 
-    },
+        value.addEventListener("input", () => {
+            this.changed();
+        });
+
+        const actions = document.createElement("div");
+
+        actions.className = "office-extra-actions";
+
+        actions.append(
+
+            createButton("↑", () => {
+
+                const previous =
+                    row.previousElementSibling;
+
+                if (!previous) return;
+
+                list.insertBefore(row, previous);
+
+                this.changed();
+
+            }, "Monter le champ"),
+
+            createButton("↓", () => {
+
+                const next =
+                    row.nextElementSibling;
+
+                if (!next) return;
+
+                list.insertBefore(next, row);
+
+                this.changed();
+
+            }, "Descendre le champ"),
+
+            createButton("×", () => {
+
+                if (
+                    (label.value.trim() ||
+                     value.value.trim()) &&
+
+                    !window.confirm(
+                        "Supprimer ce champ ?"
+                    )
+
+                ) return;
+
+                row.remove();
+
+                this.changed();
+
+            }, "Supprimer le champ")
+
+        );
+
+        row.append(label, value, actions);
+
+        list.append(row);
+
+    };
+
+    if (Array.isArray(office.extraFields)) {
+
+        office.extraFields.forEach(addField);
+
+    }
+
+    section.append(
+
+        heading,
+
+        list,
+
+        createButton("+ Ajouter un champ", () => {
+
+            addField();
+
+            this.changed();
+
+        })
+
+    );
+
+    card.append(section);
+
+},
+
+    readOffices() {
+
+    this.offices = Array.from(
+
+        this.field("infobox-offices")
+            .querySelectorAll(".infobox-office-card")
+
+    ).map(card => {
+
+        const office = {};
+
+        card.querySelectorAll("[data-office-field]")
+            .forEach(input => {
+
+                office[input.dataset.officeField] =
+                    input.value;
+
+            });
+
+        office.extraFields = Array.from(
+
+            card.querySelectorAll(".office-extra-field")
+
+        ).map(row => ({
+
+            label: row.querySelector(
+                ".office-extra-label"
+            ).value,
+
+            value: row.querySelector(
+                ".office-extra-value"
+            ).value
+
+        }));
+
+        return office;
+
+    });
+
+},
 
     renderOffices() {
 
@@ -1007,6 +1181,8 @@ mediaActions.append(
 
                 });
 
+            this.renderOfficeExtraFields(card, office);
+
             container.append(card);
 
         });
@@ -1049,9 +1225,21 @@ mediaActions.append(
         const office = this.offices[index];
 
         if (
-            Object.values(office).some(
-                value => value.trim()
-            ) &&
+           Object.values(office).some(value => {
+
+    if (Array.isArray(value)) {
+
+        return value.some(field =>
+            field.label?.trim() ||
+            field.value?.trim()
+        );
+
+    }
+
+    return typeof value === "string" &&
+        value.trim() !== "";
+
+}) &&
             !window.confirm(
                 "Supprimer cette fonction ?"
             )
@@ -1099,31 +1287,46 @@ mediaActions.append(
         this.readOffices();
 
         const offices = this.offices
-            .map(office => {
 
-                return Object.fromEntries(
+    .map(office => ({
 
-                    Object.entries(office).map(
-                        ([key, value]) => [
+        title: (office.title || "").trim(),
 
-                            key,
-                            value.trim()
+        period: (office.period || "").trim(),
 
-                        ]
-                    )
+        predecessor:
+            (office.predecessor || "").trim(),
 
-                );
+        successor:
+            (office.successor || "").trim(),
 
-            })
-            .filter(office => {
+        extraFields: (office.extraFields || [])
 
-                return Object.values(office)
-                    .some(Boolean);
+            .map(field => ({
 
-            });
+                label: (field.label || "").trim(),
 
-        return {
+                value: (field.value || "").trim()
 
+            }))
+
+            .filter(field =>
+                field.label || field.value
+            )
+
+    }))
+
+    .filter(office =>
+
+        office.title ||
+        office.period ||
+        office.predecessor ||
+        office.successor ||
+        office.extraFields.length > 0
+
+    );
+
+         return {
             title:
                 this.field("infobox-title")
                     .value.trim(),
@@ -1184,6 +1387,33 @@ fields: fields,
         }
 
         const data = this.collectFields();
+        for (const office of data.offices) {
+
+    for (const field of office.extraFields || []) {
+
+        if (field.value && !field.label) {
+
+            throw new Error(
+                "Chaque champ personnalisé d'une " +
+                "fonction doit posséder un intitulé."
+            );
+
+        }
+
+    }
+
+    office.extraFields =
+        (office.extraFields || []).filter(field =>
+            field.label && field.value
+        );
+
+    if (!office.extraFields.length) {
+
+        delete office.extraFields;
+
+    }
+
+}
         if (data.mode === "custom") {
 
     for (const section of data.sections) {

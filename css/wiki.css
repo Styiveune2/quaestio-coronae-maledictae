@@ -1721,3 +1721,103 @@ a.portal:focus-visible {
 .custom-field-media-actions button {
     font-size: 13px;
 }
+/* ==========================================
+   TABVLA DIGNITATVM
+   Fonctions personnalisables
+   ========================================== */
+
+.office-extra-section {
+
+    margin-top: 18px;
+    padding-top: 15px;
+
+    border-top: 1px solid var(--border);
+
+}
+
+.office-extra-section h4 {
+
+    margin: 0 0 12px;
+    color: var(--gold);
+
+}
+
+.office-extra-fields {
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin-bottom: 12px;
+
+}
+
+.office-extra-field {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 2fr)
+        auto;
+
+    align-items: center;
+    gap: 8px;
+
+}
+
+.office-extra-field input {
+
+    width: 100%;
+    min-width: 0;
+
+    box-sizing: border-box;
+
+}
+
+.office-extra-actions {
+
+    display: flex;
+    gap: 4px;
+
+}
+
+.office-extra-actions button {
+
+    min-width: 32px;
+    padding: 6px 8px;
+
+}
+
+.infobox-office-extra-table {
+
+    width: 100%;
+
+    margin-top: 12px;
+
+    table-layout: fixed;
+
+}
+
+.infobox-office-extra-table th,
+.infobox-office-extra-table td {
+
+    overflow-wrap: anywhere;
+
+}
+
+@media (max-width: 700px) {
+
+    .office-extra-field {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .office-extra-actions {
+
+        justify-content: flex-end;
+
+    }
+
+}
